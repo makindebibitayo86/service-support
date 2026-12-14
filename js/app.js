@@ -90,11 +90,16 @@ function clearBoth() {
 }
 document.querySelectorAll('.tab:not(#logBtn):not(#anBtn)').forEach(t => t.addEventListener('click', () => show(t.dataset.page)));
 window.sdRoute = h => { SD_SUB = h; if (CURPAGE !== 'print') return; const want = h || 'print'; if (location.hash !== '#' + want) history.pushState(null, '', '#' + want); };   // the Score Sheet tells the address when it opens or closes
+window.sdAllZonesSheet = () => {   // the Score sheet button on Overall attendance
+  history.pushState(null, '', '#scoresheet');
+  show('scoresheet');
+  try { frames.print.contentWindow.sdAllZonesSheet(); } catch (e) {}
+};
 window.addEventListener('hashchange', () => {
   const h = location.hash.slice(1);
   if (h === 'scoresheet') { show('print'); try { frames.print.contentWindow.sdMsSync(true); } catch (e) {} }
   else if (h === 'print') { SD_SUB = null; show('print'); try { frames.print.contentWindow.sdMsSync(false); } catch (e) {} }
-  else show(h);
+  else { const sheetUp = SD_SUB; show(h); if (sheetUp) try { frames.print.contentWindow.sdMsSync(false); } catch (e) {} }   // browser Back from the Score Sheet to another page
 });
 
 
@@ -589,7 +594,7 @@ const FOOTER_CONFIG = {
   hours:    '',                     // e.g. 'Mon – Fri, 8:00am – 4:00pm'
   address:  '',                     // e.g. 'Secretariat, Ibadan, Oyo State'
   year:     2026,
-  version:  'v8.0',
+  version:  'v8.1',
   // Social icons under the about text. Paste each full profile link into url; leave url '' to fall back to the site's home page, delete a line to remove the icon.
   // email: uses the email above (mailto) when set; whatsapp: uses the number above.
   social: [
