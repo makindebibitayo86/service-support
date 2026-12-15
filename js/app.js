@@ -594,7 +594,7 @@ const FOOTER_CONFIG = {
   hours:    '',                     // e.g. 'Mon – Fri, 8:00am – 4:00pm'
   address:  '',                     // e.g. 'Secretariat, Ibadan, Oyo State'
   year:     2026,
-  version:  'v8.8',
+  version:  'v8.9',
   // Social icons under the about text. Paste each full profile link into url; leave url '' to fall back to the site's home page, delete a line to remove the icon.
   // email: uses the email above (mailto) when set; whatsapp: uses the number above.
   social: [
@@ -800,7 +800,7 @@ function footerHTML(crest) {
       <li class="lk-pair"><button class="lnk" data-go="registration">Registration</button><span class="lk-sep" aria-hidden="true">|</span><button class="lnk" data-go="exam">Examination</button></li>
       <li class="lk-pair"><button class="lnk" data-go="analysis" data-an="breakdown">Report</button><span class="lk-sep" aria-hidden="true">|</span><button class="lnk" data-go="analysis" data-an="analysis">Analysis</button></li>
       <li class="lk-pair"><button class="lnk" data-go="analysis" data-an="revenue">Revenue</button><span class="lk-sep" aria-hidden="true">|</span><button class="lnk" data-go="analysis" data-an="attendance">Records</button></li>
-      <li class="lk-pair"><button class="lnk" data-go="analysis" data-an="others">Others</button><span class="lk-sep" aria-hidden="true">|</span><button class="lnk" data-go="log">Activity</button></li>
+      <li class="lk-pair"><button class="lnk" data-go="log">Activity</button></li>
       <li class="lk-pair"><button class="lnk" data-legal="disclaimer">Disclaimer</button><span class="lk-sep" aria-hidden="true">|</span><button class="lnk" data-legal="terms">Terms</button><span class="lk-sep" aria-hidden="true">|</span><button class="lnk" data-legal="privacy">Privacy</button></li>
     </ul>
   </div>
@@ -1657,7 +1657,7 @@ window.sdAnalysis = {
     return '';
   }
   function go(k) {
-    const t = TARGETS[k]; if (!t) return;
+    const t = TARGETS[k === 'others' ? 'breakdown' : k]; if (!t) return;   // Others is turned off
     show(t[0]);
     try { frames[t[0]].contentDocument.getElementById(t[1]).click(); } catch (e) {}
     try { frames[t[0]].contentWindow.scrollTo(0, 0); } catch (e) {}

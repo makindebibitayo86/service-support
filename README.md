@@ -11,7 +11,7 @@ No server, build step, or install is needed. Everything runs in the browser.
 - **Load register** from an Excel file (browse or drag and drop, with progress and replace confirmation)
 - **Candidate search** by name, payment reference, exam number, or phone number
 - **Registration Slip**, **Exam Slip** and **Result Slip** (the Exam Slip stays locked until payment is confirmed). One click on **Print Slip (PDF)** saves the slip as an A4 PDF named like `Exam Slip - Candidate Name.pdf` (Ctrl+P still opens the browser print window)
-- **Analytics menu** with five pages: **Report** (confirmed and unconfirmed by zone or centre), **Analysis** (payment status, duplicates and records), **Revenue** (expected, collected and owed), **Records** (candidate records and attendance lists by zone and exam centre) and **Others** (pending, flagged, missing details, duplicates)
+- **Analytics menu** with four pages: **Report** (confirmed and unconfirmed by zone or centre), **Analysis** (payment status, duplicates and records), **Revenue** (expected, collected and owed), **Records** (candidate records and attendance lists by zone and exam centre) (an **Others** page is in the code but turned off)
 - **All Zones attendance** page (opened from the All Zones card on Records): confirmed candidates counted by category, type and paper, a Records table that stays on the page empty until you click a number, and a loading skeleton while no register is loaded
 - **Activity Log** that records actions under each officer's name
 - **Idle "notch"**: the tab bar folds into a countdown / clock / weather pill
@@ -48,6 +48,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v8.9**: the Others page is turned off: removed from the Analytics menu, tab headings and footer; the code is kept (`slip-desk.html`, `js/app.js`, `pages/analysis.js`, `pages/print.js`, `README.md`)
 - **v8.8**: the Attendances section is now called Records (menu, tab heading, footer link, back button) (`slip-desk.html`, `js/app.js`, `pages/analysis.js`, `pages/print.js`, `pages/attendance.js`, `README.md`)
 - **v8.7**: Score sheet button moved from the All Zones attendance header into the Records toolbar, and the search box made smaller to fit (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v8.6**: All Zones attendance page gets a clearer title and subtitle (`pages/attendance.js`, `js/app.js`, `slip-desk.html`)
