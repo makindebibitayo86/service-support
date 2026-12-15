@@ -6,15 +6,24 @@ Read this before changing anything in this repository.
 
 Every time you change the app (any edit to `slip-desk.html`, `css/`, `js/` or `pages/`), update the version shown in the footer **as part of the same change**, without being asked.
 
-1. In `js/app.js`, change the `version:` line (currently `'v1.157'`), found in the footer config object near the top of the footer section. The footer shows it as "Slip Desk · IT support tool · vX.Y".
+1. In `js/app.js`, change the `version:` line (read the current value there; do not trust any number written in this file), found in the footer config object near the footer section. The footer shows it as "Slip Desk · IT support tool · vX.Y".
 2. Use the `vMAJOR.MINOR` format:
    - **MINOR is a single digit, 0 to 9.** It goes up by one for every piece of work that changes how the app looks or behaves (v2.3 -> v2.4).
    - **After .9 the next version is the next whole number** (v2.9 -> v3.0). This happens on its own, without being asked. Never write a two-digit minor such as v2.10.
-   - **The next change after v1.157 is v2.0.** The old three-digit numbers (v1.94, v1.157 and so on) are retired.
+   - The old three-digit numbers (v1.94, v1.157 and so on) are retired. Carry on from whatever `js/app.js` shows.
    - The `?v=` cache numbers in `slip-desk.html` are a separate counter and are not affected: they keep going up by one per edited file.
    - Do not bump it for changes to documentation or the scratch file only.
 3. If you edited a script that `slip-desk.html` loads with a `?v=` number (for example `js/app.js?v=14`), raise that number by one too, so browsers do not keep serving the old cached file.
 4. Tell the owner the new version number in your reply, with a one-line summary of what changed.
+
+## Keep these notes and the README in step
+
+Every time you change the app, update the docs **in the same change**, so nobody gets lost:
+
+1. Add one line to **Recent changes** in `README.md`: the new version, then what changed and which files.
+2. If you added, renamed or removed a page, file or feature, update the **Features** list and the **Project structure** in `README.md`.
+3. If you changed a rule or convention that is written in this file, update this file too. Never write the current version number in this file.
+4. Say in your reply which files you changed, so the owner knows which ones to copy over.
 
 ## Always give the git steps
 

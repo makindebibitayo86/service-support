@@ -11,7 +11,8 @@ No server, build step, or install is needed. Everything runs in the browser.
 - **Load register** from an Excel file (browse or drag and drop, with progress and replace confirmation)
 - **Candidate search** by name, payment reference, exam number, or phone number
 - **Registration Slip**, **Exam Slip** and **Result Slip** (the Exam Slip stays locked until payment is confirmed). One click on **Print Slip (PDF)** saves the slip as an A4 PDF named like `Exam Slip - Candidate Name.pdf` (Ctrl+P still opens the browser print window)
-- **Analysis** page for register breakdowns
+- **Analytics menu** with five pages: **Report** (confirmed and unconfirmed by zone or centre), **Analysis** (payment status, duplicates and records), **Revenue** (expected, collected and owed), **Attendances** (attendance lists by zone and exam centre) and **Others** (pending, flagged, missing details, duplicates)
+- **All Zones attendance** page (opened from the All Zones card on Attendances): confirmed candidates counted by category, type and paper, a Records table that stays on the page empty until you click a number, and a loading skeleton while no register is loaded
 - **Activity Log** that records actions under each officer's name
 - **Idle "notch"**: the tab bar folds into a countdown / clock / weather pill
 - **Legal pages**: Disclaimer, Privacy & data protection, Terms of use
@@ -27,7 +28,7 @@ No server, build step, or install is needed. Everything runs in the browser.
 
 ```
 slip-desk.html        Main page (tabs, loader, layout)
-css/                  Stylesheets, loaded in numbered order
+css/                  Stylesheets, loaded in numbered order (01-base to 12-buttons)
 js/
   app.js              Shell, log recording, Excel loader, footer
   gate.js             Accounts, sign-in, idle auto-lock, saved profiles, password change
@@ -36,12 +37,21 @@ js/
   nav-notch.js        Idle notch (tab bar -> countdown / clock / weather)
   sync.js             Small helper (dims page when a navbar dropdown is open)
   slip-assets.js      Pictures the slip PDFs need (Oyo State logo) stored inside the code, so the PDF works when opened by double-click
-pages/                One file per page: Registration, Exam, Analysis, Log, Legal, Print
+pages/                One file per page: registration, exam, results, analysis, attendance, school, log, legal, print (analysis holds Analysis and Revenue; print holds Report, Attendances and Others; attendance is the All Zones page; school is a single exam centre)
 assets/               Crest, sign-in backgrounds, staff avatars
 assets/icons/         Favicons and app icons
 ```
 
 The pages are `.js` files rather than `.html` on purpose. Browsers block separate HTML pages from talking to each other when opened by double-click (`file://`), and this layout avoids that.
+
+## Recent changes
+
+Newest first. Add one line here with every change (see `AGENTS.md`).
+
+- **v8.6**: All Zones attendance page gets a clearer title and subtitle (`pages/attendance.js`, `js/app.js`, `slip-desk.html`)
+- **v8.5**: All Zones attendance shows a loading skeleton instead of the "Load the register" box while no register is loaded (`pages/attendance.js`)
+- **v8.4**: All Zones attendance always shows an empty Records panel until a number is clicked (`pages/attendance.js`)
+- **v8.3**: Overall attendance restyled to match Analysis
 
 ## Configuration
 
