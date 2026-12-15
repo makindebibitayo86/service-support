@@ -48,6 +48,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v8.7**: Score sheet button moved from the All Zones attendance header into the Records toolbar, and the search box made smaller to fit (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v8.6**: All Zones attendance page gets a clearer title and subtitle (`pages/attendance.js`, `js/app.js`, `slip-desk.html`)
 - **v8.5**: All Zones attendance shows a loading skeleton instead of the "Load the register" box while no register is loaded (`pages/attendance.js`)
 - **v8.4**: All Zones attendance always shows an empty Records panel until a number is clicked (`pages/attendance.js`)
