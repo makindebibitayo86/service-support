@@ -48,6 +48,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v9.7**: school page, Records tab: the sheet heading, PDF and Excel now say CANDIDATE RECORDS instead of ATTENDANCE LIST (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v9.6**: All Zones summary toolbar: Reset now clears the clicked number or card; all four buttons stay visible and fade when they cannot be used (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v9.5**: Records toolbar on All Zones summary: search box centred, each button its own colour (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v9.4**: All Zones summary cards no longer show an outline on hover, only the lift and shadow, matching Records (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
