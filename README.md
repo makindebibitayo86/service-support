@@ -48,6 +48,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v9.0**: on Records, the All Zones card now behaves like a zone card when selected: it lights up and the others go grey, and it greys when a zone is selected (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v8.9**: the Others page is turned off: removed from the Analytics menu, tab headings and footer; the code is kept (`slip-desk.html`, `js/app.js`, `pages/analysis.js`, `pages/print.js`, `README.md`)
 - **v8.8**: the Attendances section is now called Records (menu, tab heading, footer link, back button) (`slip-desk.html`, `js/app.js`, `pages/analysis.js`, `pages/print.js`, `pages/attendance.js`, `README.md`)
 - **v8.7**: Score sheet button moved from the All Zones attendance header into the Records toolbar, and the search box made smaller to fit (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
