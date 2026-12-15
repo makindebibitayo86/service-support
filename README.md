@@ -48,6 +48,8 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v9.4**: All Zones summary cards no longer show an outline on hover, only the lift and shadow, matching Records (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
+- **v9.3**: All Zones summary cards and tables get the same hover and press behaviour as the other pages; clicking a card lists its candidates and greys the other two (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v9.2**: removed the registrations and papers sat line from the All Zones summary header (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v9.1**: All Zones page retitled "All Zones summary"; its three top cards are now the same size and layout (`pages/attendance.js`, `pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v9.0**: on Records, the All Zones card now behaves like a zone card when selected: it lights up and the others go grey, and it greys when a zone is selected (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
