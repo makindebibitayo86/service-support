@@ -50,6 +50,9 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v11.5**: Letter of Undertaking: more space above the title, Script Details and Undertaking (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
+- **v11.4**: Letter of Undertaking, step 5 of 6: Download PDF now has the whole letter as on screen: MDA name, script table and signature boxes (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`, `MDA-TYPEAHEAD-CONTEXT.md`)
+- **v11.3**: Letter of Undertaking: bigger title line above the opening paragraph, still on one row (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v11.2**: Letter of Undertaking: the MDA gap can be typed into, with suggestions from the MDA list; the PDF still has the heading only (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`, `MDA-TYPEAHEAD-CONTEXT.md`)
 - **v11.1**: Letter of Undertaking: one subject per letter; picking another replaces the first (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`, `MDA-TYPEAHEAD-CONTEXT.md`)
 - **v11.0**: Letter of Undertaking, step 2 of 6: the wording, the script table (one row per picked subject) and the two signature blocks are on the sheet; the PDF still has the heading only (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`, `MDA-TYPEAHEAD-CONTEXT.md`)

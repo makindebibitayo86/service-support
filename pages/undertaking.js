@@ -57,9 +57,10 @@
 #utBody{flex:1 1 auto;font-size:12.5px;line-height:22px}
 .utb-date{display:flex;align-items:flex-end;gap:7px;margin-top:22px;font-weight:700}
 .utb-date i{width:230px;margin-bottom:3px;border-bottom:1px solid #111}
-.utb-h{margin:27px 0 0;text-align:center;font-size:12px;font-weight:700;letter-spacing:1.6px}
+.utb-h{margin:48px 0 0;text-align:center;font-size:15px;font-weight:700;letter-spacing:.9px;white-space:nowrap}
 #utBody p{margin:10px 0 0;text-align:justify}
 #utBody p + p{margin-top:14px}
+#utBody .utb-h + p{margin-top:18px}
 .utb-mda{display:inline;padding:0 3px;border-bottom:1px solid #111;font-weight:700;background:rgba(196,150,42,.16);outline:none;cursor:text}
 .utb-mda:empty{display:inline-block;min-width:230px;line-height:18px;vertical-align:baseline}
 .utb-mda:empty::before{content:attr(data-ph);font-weight:400;color:#8a7a7e}
@@ -69,7 +70,7 @@
 .utm li{padding:8px 10px;border-radius:8px;font-size:13px;line-height:1.35;cursor:pointer;color:#350d18}
 .utm li.on{background:rgba(196,150,42,.2)}
 .utm li b{font-weight:700;color:#6d1f2e}
-.utb-k{margin:27px 0 5px;font-size:11px;font-weight:700;letter-spacing:1.6px;color:#6d1f2e}
+.utb-k{margin:44px 0 10px;font-size:11px;font-weight:700;letter-spacing:1.6px;color:#6d1f2e}
 #utBody .utb-k + p{margin-top:0}
 .utb-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.5px;line-height:16px}
 .utb-t th,.utb-t td{height:38px;padding:4px 11px;border:1px solid #777;text-align:left}
@@ -154,11 +155,65 @@
       drawText(doc, s0, g('utSub'), 'helvetica');
       doc.setFillColor(109, 31, 46);
       Array.prototype.forEach.call(sh.querySelectorAll('.ut-rule i'), function (ln) { var r = ln.getBoundingClientRect(); doc.rect(mm(r.left - s0.left), mm(r.top - s0.top), mm(r.width), mm(r.height), 'F'); });
-      return mm(g('utBody').getBoundingClientRect().top - s0.top);   // where the wording starts
     } finally { fit.style.zoom = keep; }
   }
-  function drawBody(doc, y) {   // the wording and the signature blocks (collector, supervising officer) are drawn here, from y downwards
-    return y;
+  // The wording, table and signature boxes are read off the sheet too: every word is drawn where the screen put it,
+  // so line breaks, justification and a long MDA name come out the same. Screen-only tints and hints are not drawn.
+  function drawBody(doc) {
+    var sh = document.getElementById('utSheet'), body = document.getElementById('utBody'), keep = fit.style.zoom;
+    fit.style.zoom = '1';
+    try {
+      var s0 = sh.getBoundingClientRect(), X = function (v) { return mm(v - s0.left); }, Y = function (v) { return mm(v - s0.top); };
+      var els = Array.prototype.slice.call(body.querySelectorAll('*'));
+      els.forEach(function (el) {   // shading first, then the lines
+        var cs = getComputedStyle(el), r = el.getBoundingClientRect();
+        if (el.tagName === 'TH') { var f = rgb(cs.backgroundColor); doc.setFillColor(f[0], f[1], f[2]); doc.rect(X(r.left), Y(r.top), mm(r.width), mm(r.height), 'F'); }
+      });
+      els.forEach(function (el) {
+        var cs = getComputedStyle(el), bt = parseFloat(cs.borderTopWidth) || 0, bb = parseFloat(cs.borderBottomWidth) || 0;
+        if (!bb) return;
+        var c = rgb(cs.borderBottomColor);
+        if (bt) {   // a box: table cell or signature block
+          var r = el.getBoundingClientRect(), in_ = /^T[HD]$/.test(el.tagName) ? 0 : bt / 2;
+          doc.setDrawColor(c[0], c[1], c[2]); doc.setLineWidth(mm(bt)); doc.rect(X(r.left + in_), Y(r.top + in_), mm(r.width - 2 * in_), mm(r.height - 2 * in_), 'S');
+        } else {   // a line to write on, or under the MDA name (one for each line it wraps to)
+          doc.setFillColor(c[0], c[1], c[2]);
+          Array.prototype.forEach.call(el.getClientRects(), function (q) { doc.rect(X(q.left), Y(q.bottom - bb), mm(q.width), mm(bb), 'F'); });
+        }
+      });
+      var probe = document.createElement('span'), mark = document.createElement('span'), asc = {};
+      probe.style.cssText = 'position:absolute;left:0;top:0;white-space:nowrap;visibility:hidden';
+      mark.style.cssText = 'display:inline-block;width:0;height:0';
+      probe.append('Hg', mark); sh.appendChild(probe);
+      function ascent(cs) {   // how far the baseline sits below the top of a word, for this font
+        var k = cs.fontFamily + cs.fontSize + cs.fontWeight;
+        if (!(k in asc)) {
+          probe.style.fontFamily = cs.fontFamily; probe.style.fontSize = cs.fontSize; probe.style.fontWeight = cs.fontWeight;
+          var g = document.createRange(); g.selectNodeContents(probe.firstChild);
+          asc[k] = mark.getBoundingClientRect().bottom - g.getBoundingClientRect().top;
+        }
+        return asc[k];
+      }
+      var walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT), node, rg = document.createRange();
+      while ((node = walk.nextNode())) {
+        var cs = getComputedStyle(node.parentNode), c = rgb(cs.color), re = /[^ \\t\\r\\n]+/g, m;
+        doc.setFont(/times/i.test(cs.fontFamily) ? 'times' : 'helvetica', parseInt(cs.fontWeight, 10) >= 600 ? 'bold' : 'normal');
+        doc.setFontSize(parseFloat(cs.fontSize) * 0.75); doc.setTextColor(c[0], c[1], c[2]);
+        var ls = parseFloat(cs.letterSpacing) || 0, up = cs.textTransform === 'uppercase';
+        while ((m = re.exec(node.data))) {
+          var parts = [];
+          rg.setStart(node, m.index); rg.setEnd(node, m.index + m[0].length);
+          if (rg.getClientRects().length < 2) parts.push({ t: m[0], r: rg.getBoundingClientRect() });
+          else for (var i = 0; i < m[0].length; i++) {   // a word broken over two lines: gather it letter by letter
+            rg.setStart(node, m.index + i); rg.setEnd(node, m.index + i + 1);
+            var q = rg.getBoundingClientRect(), last = parts[parts.length - 1];
+            if (last && Math.abs(last.r.top - q.top) < 2) last.t += m[0][i]; else parts.push({ t: m[0][i], r: q });
+          }
+          parts.forEach(function (w) { doc.text(up ? w.t.toUpperCase() : w.t, X(w.r.left), Y(w.r.top + ascent(cs)), { charSpace: mm(ls) }); });
+        }
+      }
+      sh.removeChild(probe);
+    } finally { fit.style.zoom = keep; }
   }
   function pdf() {
     var J = P.jspdf && P.jspdf.jsPDF;
@@ -168,7 +223,7 @@
     setTimeout(function () {
       try {
         var doc = new J({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
-        drawBody(doc, drawHeading(doc));
+        drawHeading(doc); drawBody(doc);
         doc.save('Letter of Undertaking.pdf');
         try { P.logEvent('print', 'Letter of Undertaking (PDF)'); } catch (e) {}
         tm.textContent = 'Ready in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s';
