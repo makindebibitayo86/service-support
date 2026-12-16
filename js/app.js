@@ -38,6 +38,7 @@ function show(page) {
   document.body.classList.toggle('on-analysis', page === 'analysis');
   if (page === 'print') { if (window.closeRecPop) window.closeRecPop(); try { frames.print.contentWindow.renderPrint(); } catch (e) {} }   // the Print page reads the loaded register each time it opens
   if (page === 'attendance') { if (window.closeRecPop) window.closeRecPop(); try { frames.attendance.contentWindow.renderAttendance(); frames.attendance.contentWindow.scrollTo(0, 0); } catch (e) {} }   // the Overall attendance page reads the loaded register each time it opens
+  if (page === 'undertaking') { try { frames.undertaking.contentWindow.renderUndertaking(); frames.undertaking.contentWindow.scrollTo(0, 0); } catch (e) {} }   // the Letter of Undertaking page lists the subjects, with their declared totals, each time it opens
   if (page === 'school') { if (window.closeRecPop) window.closeRecPop(); try { frames.school.contentWindow.renderSchool(); frames.school.contentWindow.scrollTo(0, 0); } catch (e) {} }   // the school page reads the school picked on Attendances each time it opens
   if (page === 'analysis') { if (window.closeRecPop) window.closeRecPop(); try { frames.analysis.contentWindow.renderAnalysis(); } catch (e) {} }   // the Analysis page replaces the breakdown dropdown
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.page === ((page === 'print' || page === 'attendance' || page === 'school' || page === 'undertaking') ? 'analysis' : page)));   // the Print page belongs to Analysis, so that tab stays lit
@@ -605,7 +606,7 @@ const FOOTER_CONFIG = {
   hours:    '',                     // e.g. 'Mon – Fri, 8:00am – 4:00pm'
   address:  '',                     // e.g. 'Secretariat, Ibadan, Oyo State'
   year:     2026,
-  version:  'v10.6',
+  version:  'v10.7',
   // Social icons under the about text. Paste each full profile link into url; leave url '' to fall back to the site's home page, delete a line to remove the icon.
   // email: uses the email above (mailto) when set; whatsapp: uses the number above.
   social: [

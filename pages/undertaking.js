@@ -26,6 +26,19 @@
 .ut-ttl h2{margin:3px 0 0;text-align:center;font:600 28px/1.1 'Crimson Pro',Georgia,serif;letter-spacing:-.018em;color:#350d18}
 .ut-sub{display:block;margin-top:6px;font-size:12.5px;line-height:1.45;color:#5c4a4e;text-align:center}
 .ut-tip{margin:0;font-size:12px;color:#7d6c70;line-height:1.5}
+.ut-grp{display:flex;flex-direction:column;gap:7px}
+.ut-gl{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#7d6c70}
+.ut-gl button{border:0;background:none;padding:0;font:600 11px 'DM Sans',Arial,sans-serif;letter-spacing:0;text-transform:none;color:#6d1f2e;cursor:pointer}
+.ut-gl button:hover{text-decoration:underline}.ut-gl button:focus-visible{outline:2px solid #c4962a;outline-offset:2px;border-radius:3px}
+.ut-opts{display:flex;flex-direction:column;gap:4px}
+.ut-dg{margin:6px 0 -1px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c4962a}.ut-dg:first-child{margin-top:0}
+.ut-o{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:38px;padding:0 13px;border:0;border-radius:10px;background:#f6f0f1;font:600 13px 'DM Sans',Arial,sans-serif;color:#350d18;cursor:pointer;text-align:left}
+.ut-o:hover:not(.on){background:#ecdfe2}
+.ut-o:focus-visible{outline:none;box-shadow:0 0 0 3.5px rgba(196,150,42,.4)}
+.ut-o span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ut-o small{flex:0 0 auto;font-size:11.5px;font-weight:600;color:#7d6c70}
+.ut-o.on{background:linear-gradient(135deg,#6d1f2e,#8b2d40);color:#fff}.ut-o.on small{color:#ecd9dd}
+.ut-none{margin:0;font-size:12px;color:#7d6c70;line-height:1.5}
 .ut-dl{position:sticky;bottom:0;margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:10px 0 0;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 14px)}
 .ut-dl .lg-btn{width:100%;justify-content:center;align-self:stretch}
 .ut-time{text-align:center;min-height:14px;font-size:11.5px;color:#7d6c70}
@@ -52,7 +65,8 @@
     <aside class="ut-side" aria-label="Letter of Undertaking options">
       <button type="button" class="lg-btn ghost" id="utBack"><span class="arw arw-l" aria-hidden="true">&larr;</span> Back</button>
       <div class="ut-ttl"><span class="ut-k">Legal document</span><h2>Letter of Undertaking</h2><span class="ut-sub">To be signed by the collector and the supervising officer</span></div>
-      <p class="ut-tip">The letter is shown on the A4 sheet. Download PDF saves it exactly as it appears here, ready to print and sign.</p>
+      <div class="ut-grp"><div class="ut-gl"><span id="utSl">Subjects</span><button type="button" id="utClr" hidden>Clear</button></div><div class="ut-opts" id="utSubs" role="group" aria-labelledby="utSl"></div></div>
+      <p class="ut-tip">Pick the subjects this letter concerns. The figure beside each is the declared total of scripts from the return sheets.</p>
       <div class="ut-dl"><button type="button" class="lg-btn" id="utPrint"><span class="arw arw-d" aria-hidden="true">&#11015;</span> Download PDF</button><div class="ut-time" id="utTime"></div></div>
     </aside>
     <div class="ut-main">
@@ -127,6 +141,47 @@
     }, 30);
   }
   document.getElementById('utPrint').addEventListener('click', pdf);
+  // ── Subjects: the papers this letter concerns, in timetable order, with the declared total of scripts for each.
+  //    They come from the Print page (the same nine subjects and totals as the Return sheet summary). Several can be picked. ──
+  var SEL = {}, SAVED = null;
+  try { SEL = JSON.parse(P.sessionStorage.getItem('sd.utSel') || '{}') || {}; } catch (e) { SEL = {}; }
+  var subsBox = document.getElementById('utSubs'), clr = document.getElementById('utClr');
+  function figure(n) { return n === null || n === undefined ? '–' : Number(n).toLocaleString('en-US'); }   // a dash: no figure recorded yet for that paper
+  function save() { try { P.sessionStorage.setItem('sd.utSel', JSON.stringify(SEL)); } catch (e) {} }
+  function renderUndertaking() {
+    var subs = [];
+    try { subs = P.document.getElementById('f-print').contentWindow.sdUndertakingSubjects() || []; } catch (e) { subs = []; }
+    SAVED = subs;
+    subsBox.textContent = '';
+    if (!subs.length) {
+      var p = document.createElement('p'); p.className = 'ut-none'; p.textContent = 'The subjects appear here once the register is loaded.'; subsBox.appendChild(p);
+      clr.hidden = true; return;
+    }
+    var names = {}, day = '';
+    subs.forEach(function (s) {
+      names[s.name] = 1;
+      if (s.day !== day) {
+        day = s.day;
+        var h = document.createElement('div'); h.className = 'ut-dg'; h.textContent = s.dayLabel + (s.date ? ' · ' + s.date : ''); subsBox.appendChild(h);
+      }
+      var b = document.createElement('button'), on = !!SEL[s.name];
+      b.type = 'button'; b.className = 'ut-o' + (on ? ' on' : ''); b.setAttribute('aria-pressed', String(on)); b.dataset.n = s.name;
+      var a = document.createElement('span'); a.textContent = s.name;
+      var z = document.createElement('small'); z.textContent = figure(s.total);
+      b.appendChild(a); b.appendChild(z); subsBox.appendChild(b);
+    });
+    Object.keys(SEL).forEach(function (k) { if (!names[k]) delete SEL[k]; });   // a picked subject that is no longer listed drops out
+    clr.hidden = !Object.keys(SEL).length;
+  }
+  subsBox.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button[data-n]'); if (!b) return;
+    var n = b.dataset.n; if (SEL[n]) delete SEL[n]; else SEL[n] = 1;
+    save(); renderUndertaking();
+  });
+  clr.addEventListener('click', function () { SEL = {}; save(); renderUndertaking(); });
+  window.renderUndertaking = renderUndertaking;
+  window.sdUtSelected = function () { return (SAVED || []).filter(function (s) { return SEL[s.name]; }); };   // the picked subjects, with day, date and declared total: what the letter will be filled from
+  renderUndertaking();
   window.clearAll = function () {};   // the main page calls this on every frame when the search is cleared
 })();
 </script>
