@@ -50,6 +50,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v12.9**: Overall return sheet: loading skeleton after a refresh that matches the sidebar and sheet position for position; sidebar table now has fixed column widths (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v12.8**: Letter of Undertaking skeleton now matches the loaded page position for position: a bar for every line of text, nine subject buttons, table and signature boxes (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v12.7**: Letter of Undertaking: loading skeleton while no register is loaded (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v12.6**: All Zones return sheet sidebar: table headings shortened to OFF and SUB-OFF so the coloured header stays inside the table (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
