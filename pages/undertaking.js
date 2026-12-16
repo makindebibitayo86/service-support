@@ -44,16 +44,18 @@
 /* the desk the sheet lies on */
 .ut-main{flex:1 1 auto;min-width:0;background:#d9d2d4;padding:22px 0 28px}
 .ut-fit{width:210mm;margin:0 auto}
-/* skeleton while no register is loaded: same layout, shimmering bars for the text. Screen only, so printing is untouched */
+/* skeleton while no register is loaded: the real page with its words hidden, so every position matches. Screen only */
 .sk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.ut-sk{display:none;height:38px;border-radius:10px}
+/* every line of text is wrapped in .sx while loading, so each one gets its own bar exactly where the words will be */
 @media screen{
-#utPage.sk .ut-sk{display:block}
-#utPage.sk .ut-sk,#utPage.sk .ut-ttl h2,#utPage.sk .ut-side .ut-sub,#utPage.sk .ut-gl,#utPage.sk .ut-dl .lg-btn,#utPage.sk .ut-org,#utPage.sk .pg .ut-ttl,#utPage.sk .pg .ut-sub,#utPage.sk .utb-date,#utPage.sk .utb-h,#utPage.sk #utBody p,#utPage.sk #utBody th,#utPage.sk #utBody td{color:transparent!important;border-color:#f1e8ea!important;background:linear-gradient(90deg,#f1e8ea 25%,#f9f4f5 50%,#f1e8ea 75%) 0 0/200% 100%!important;animation:utSk 1.4s linear infinite;user-select:none}
-#utPage.sk .ut-side *:not(#utBack),#utPage.sk .pg *{color:transparent!important}
-#utPage.sk .pg img,#utPage.sk .ut-rule,#utPage.sk .utb-date i{visibility:hidden}
-#utPage.sk .utb-mda{background:none;border-color:transparent}
-#utPage.sk .utb-mda:empty::before{color:transparent}
+#utPage.sk .sx,#utPage.sk .ut-o,#utPage.sk .ut-dl .lg-btn,#utPage.sk .utb-mda{color:transparent!important;border-color:transparent!important;box-shadow:none;background:linear-gradient(90deg,#f1e8ea 25%,#f9f4f5 50%,#f1e8ea 75%) 0 0/200% 100%!important;animation:utSk 1.4s linear infinite;user-select:none}
+#utPage.sk .sx{border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#utPage.sk .ut-o *,#utPage.sk .ut-dl .lg-btn *,#utPage.sk .utb-mda:empty::before{color:transparent!important}
+#utPage.sk .ut-o,#utPage.sk .ut-dl .lg-btn{pointer-events:none}
+#utPage.sk #utCrest{filter:brightness(0);opacity:.08}
+#utPage.sk .ut-rule i{background:#f1e8ea}
+#utPage.sk #utBody *{border-color:#eadfe2!important}
+#utPage.sk #utBody th{background:#f9f4f5!important}
 }
 @keyframes utSk{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){#utPage.sk *{animation:none!important}}
@@ -260,6 +262,15 @@
     });
   }
   function showClr() { clr.hidden = !Object.keys(SEL).length && !document.getElementById('utMda').textContent; }
+  function wrap(on) {   // skeleton only: put each run of text in a span, and take the spans out again afterwards
+    Array.prototype.forEach.call(document.querySelectorAll('#utPage .sx'), function (x) { var p = x.parentNode; p.replaceChild(x.firstChild, x); p.normalize(); });
+    if (!on) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.ut-side .ut-ttl, .ut-side .ut-gl, #utSheet'), function (root) {
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [], n;
+      while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentNode.closest('#utMda, #utRows, #utClr')) list.push(n);
+      list.forEach(function (t) { var x = document.createElement('span'); x.className = 'sx'; t.parentNode.replaceChild(x, t); x.appendChild(t); });
+    });
+  }
   function renderUndertaking() {
     var subs = [], sk = true;
     try { sk = !P.sdAnalysis.hasRows(); } catch (e) {}
@@ -267,12 +278,17 @@
     document.getElementById('utPage').setAttribute('aria-busy', String(sk));
     document.getElementById('utFit').inert = sk;
     document.getElementById('utPrint').disabled = sk;
+    wrap(sk);
     try { subs = P.document.getElementById('f-print').contentWindow.sdUndertakingSubjects() || []; } catch (e) { subs = []; }
     SAVED = subs;
     Object.keys(SEL).slice(1).forEach(function (k) { delete SEL[k]; });   // only one pick is kept
     subsBox.textContent = '';
     if (!subs.length) {
-      if (sk) for (var i = 0; i < 5; i++) { var bar = document.createElement('i'); bar.className = 'ut-sk'; subsBox.appendChild(bar); }
+      if (sk) ['PSR', 'LGSR', 'English', 'Computer App.', 'Common Law / Local Leg.', 'PSCR', 'General Paper', 'Fin. Reg.', 'Fin. Memo'].forEach(function (n) {   // the same nine buttons the register brings
+        var b = document.createElement('button'), a = document.createElement('span'), z = document.createElement('small');
+        b.type = 'button'; b.className = 'ut-o'; b.disabled = true; a.textContent = n; z.textContent = '0,000';
+        b.appendChild(a); b.appendChild(z); subsBox.appendChild(b);
+      });
       var p = document.createElement('p'); p.className = sk ? 'sk-sr' : 'ut-none'; p.textContent = sk ? 'The letter appears once the register is loaded.' : 'No subjects found in this register.'; subsBox.appendChild(p);
       showClr(); drawRows(); return;
     }
