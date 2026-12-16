@@ -50,6 +50,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v11.6**: Letter of Undertaking, step 6 of 6: Clear empties the subject and the MDA; the page redraws when the register changes while it is open; very long MDA entries stay on the page (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`, `MDA-TYPEAHEAD-CONTEXT.md`)
 - **v11.5**: Letter of Undertaking: more space above the title, Script Details and Undertaking (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v11.4**: Letter of Undertaking, step 5 of 6: Download PDF now has the whole letter as on screen: MDA name, script table and signature boxes (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`, `MDA-TYPEAHEAD-CONTEXT.md`)
 - **v11.3**: Letter of Undertaking: bigger title line above the opening paragraph, still on one row (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)

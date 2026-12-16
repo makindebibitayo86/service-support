@@ -61,7 +61,7 @@
 #utBody p{margin:10px 0 0;text-align:justify}
 #utBody p + p{margin-top:14px}
 #utBody .utb-h + p{margin-top:18px}
-.utb-mda{display:inline;padding:0 3px;border-bottom:1px solid #111;font-weight:700;background:rgba(196,150,42,.16);outline:none;cursor:text}
+.utb-mda{display:inline;overflow-wrap:anywhere;padding:0 3px;border-bottom:1px solid #111;font-weight:700;background:rgba(196,150,42,.16);outline:none;cursor:text}
 .utb-mda:empty{display:inline-block;min-width:230px;line-height:18px;vertical-align:baseline}
 .utb-mda:empty::before{content:attr(data-ph);font-weight:400;color:#8a7a7e}
 .utb-mda:focus{background:rgba(196,150,42,.28);box-shadow:0 0 0 2px rgba(196,150,42,.55)}
@@ -248,6 +248,7 @@
       tb.appendChild(tr);
     });
   }
+  function showClr() { clr.hidden = !Object.keys(SEL).length && !document.getElementById('utMda').textContent; }
   function renderUndertaking() {
     var subs = [];
     try { subs = P.document.getElementById('f-print').contentWindow.sdUndertakingSubjects() || []; } catch (e) { subs = []; }
@@ -256,7 +257,7 @@
     subsBox.textContent = '';
     if (!subs.length) {
       var p = document.createElement('p'); p.className = 'ut-none'; p.textContent = 'The subjects appear here once the register is loaded.'; subsBox.appendChild(p);
-      clr.hidden = true; drawRows(); return;
+      showClr(); drawRows(); return;
     }
     var names = {}, day = '';
     subs.forEach(function (s) {
@@ -272,7 +273,7 @@
       b.appendChild(a); b.appendChild(z); subsBox.appendChild(b);
     });
     Object.keys(SEL).forEach(function (k) { if (!names[k]) delete SEL[k]; });   // a picked subject that is no longer listed drops out
-    clr.hidden = !Object.keys(SEL).length;
+    showClr();
     drawRows();
   }
   subsBox.addEventListener('click', function (e) {
@@ -280,7 +281,7 @@
     var n = b.dataset.n; var was = SEL[n]; SEL = {}; if (!was) SEL[n] = 1;   // one subject per letter: picking another replaces it
     save(); renderUndertaking();
   });
-  clr.addEventListener('click', function () { SEL = {}; save(); renderUndertaking(); });
+  clr.addEventListener('click', function () { SEL = {}; save(); mda.textContent = ''; keep(); shut(); renderUndertaking(); });
   window.sdUtSelected = function () { return (SAVED || []).filter(function (s) { return SEL[s.name]; }); };   // the picked subjects, with day, date and declared total: what the letter will be filled from
   window.renderUndertaking = renderUndertaking;
   renderUndertaking();
@@ -294,7 +295,7 @@
     }
     return { s: out, map: map };
   }
-  function keep() { try { P.sessionStorage.setItem('sd.utMda', mda.textContent); } catch (e) {} }
+  function keep() { try { P.sessionStorage.setItem('sd.utMda', mda.textContent); } catch (e) {} showClr(); }
   function shut() { ml.hidden = true; mda.setAttribute('aria-expanded', 'false'); }
   function mark() { Array.prototype.forEach.call(ml.children, function (li, i) { li.classList.toggle('on', i === at); li.setAttribute('aria-selected', String(i === at)); if (i === at) li.scrollIntoView({ block: 'nearest' }); }); }
   function suggest() {
@@ -322,7 +323,11 @@
     mda.textContent = found[i].name; keep(); shut();
     var sel = window.getSelection(); sel.selectAllChildren(mda); sel.collapseToEnd();
   }
-  mda.addEventListener('input', function () { if (!mda.textContent) mda.textContent = ''; keep(); suggest(); });
+  mda.addEventListener('input', function () {
+    if (!mda.textContent) mda.textContent = '';
+    if (mda.textContent.length > 150) { mda.textContent = mda.textContent.slice(0, 150); window.getSelection().selectAllChildren(mda); window.getSelection().collapseToEnd(); }
+    keep(); suggest();
+  });
   mda.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); if (!ml.hidden) pick(at); }
     else if (ml.hidden) return;
@@ -334,6 +339,9 @@
   ml.addEventListener('mousedown', function (e) { e.preventDefault(); var li = e.target.closest('li'); if (li) pick(Array.prototype.indexOf.call(ml.children, li)); });
   document.getElementById('utPage').addEventListener('scroll', place); window.addEventListener('resize', place);
   try { mda.textContent = P.sessionStorage.getItem('sd.utMda') || ''; } catch (e) {}
+  showClr();
+  // the register was loaded, replaced or removed while this page is open: redraw once the Print page has the new rows
+  window.setRows = function () { shut(); setTimeout(renderUndertaking, 0); };
   window.clearAll = function () {};   // the main page calls this on every frame when the search is cleared
 })();
 </script>
