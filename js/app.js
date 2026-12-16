@@ -10,7 +10,8 @@ const frames = {
   legal: document.getElementById('f-legal'),
   print: document.getElementById('f-print'),
   attendance: document.getElementById('f-attendance'),
-  school: document.getElementById('f-school')
+  school: document.getElementById('f-school'),
+  undertaking: document.getElementById('f-undertaking')
 };
 let ROWS = null, HDR = [], SCORE_INFO = null;   // SCORE_INFO: set when the file has a Results sheet (see attachScores)
 var LASTTAB = 'registration';
@@ -39,7 +40,7 @@ function show(page) {
   if (page === 'attendance') { if (window.closeRecPop) window.closeRecPop(); try { frames.attendance.contentWindow.renderAttendance(); frames.attendance.contentWindow.scrollTo(0, 0); } catch (e) {} }   // the Overall attendance page reads the loaded register each time it opens
   if (page === 'school') { if (window.closeRecPop) window.closeRecPop(); try { frames.school.contentWindow.renderSchool(); frames.school.contentWindow.scrollTo(0, 0); } catch (e) {} }   // the school page reads the school picked on Attendances each time it opens
   if (page === 'analysis') { if (window.closeRecPop) window.closeRecPop(); try { frames.analysis.contentWindow.renderAnalysis(); } catch (e) {} }   // the Analysis page replaces the breakdown dropdown
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.page === ((page === 'print' || page === 'attendance' || page === 'school') ? 'analysis' : page)));   // the Print page belongs to Analysis, so that tab stays lit
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.page === ((page === 'print' || page === 'attendance' || page === 'school' || page === 'undertaking') ? 'analysis' : page)));   // the Print page belongs to Analysis, so that tab stays lit
   const hn = (page === 'print' && SD_SUB) ? SD_SUB : page;
   if (location.hash !== '#' + hn) history.replaceState(null, '', '#' + hn);
   document.getElementById('logBtn').classList.toggle('on', page === 'log');
@@ -55,6 +56,11 @@ function openLegal(tab) {
   try { frames.legal.contentWindow.openLegalTab(tab); } catch (e) {}
 }
 window.openLegal = openLegal;
+// Letter of Undertaking page: the Legal button on the All Zones summary page opens it (its own file, pages/undertaking.js)
+window.openUndertaking = function () {
+  show('undertaking');
+  try { frames.undertaking.contentWindow.scrollTo(0, 0); } catch (e) {}
+};
 // Auto-detect: a search on either tab fills BOTH tabs with that candidate, then opens
 //   payment confirmed -> Exam Slip tab (the slip, in colour)
 //   not confirmed yet -> Registration Slip tab (the Exam tab holds their slip greyed out)
@@ -199,6 +205,7 @@ function logPrint(hint) {
   if (act && act.id === 'f-legal') { logEvent('print', 'Legal notice'); return; }
   if (act && act.id === 'f-print') { logEvent('print', 'Attendance list page'); return; }
   if (act && act.id === 'f-attendance') { logEvent('print', 'Overall attendance page'); return; }
+  if (act && act.id === 'f-undertaking') { logEvent('print', 'Letter of Undertaking'); return; }
   const isRes = !!(act && act.id === 'f-results');
   let d = isRes ? 'Result slip' : (act && act.id === 'f-exam') ? 'Exam slip' : 'Registration slip';
   const c = window.SD_CURRENT;
@@ -598,7 +605,7 @@ const FOOTER_CONFIG = {
   hours:    '',                     // e.g. 'Mon – Fri, 8:00am – 4:00pm'
   address:  '',                     // e.g. 'Secretariat, Ibadan, Oyo State'
   year:     2026,
-  version:  'v10.2',
+  version:  'v10.6',
   // Social icons under the about text. Paste each full profile link into url; leave url '' to fall back to the site's home page, delete a line to remove the icon.
   // email: uses the email above (mailto) when set; whatsapp: uses the number above.
   social: [
@@ -969,7 +976,7 @@ function addFooter(name, onMain) {   // onMain: the footer of the Profile page, 
   try {
     const d = onMain ? document : frames[name].contentDocument;
     if (!d || !d.body || d.getElementById('slipFooter')) return;
-    const hostId = onMain ? '' : { log: 'logPage', analysis: 'anPage', legal: 'lglPage', print: 'prPage' }[name], isLog = !!hostId, host = isLog ? d.getElementById(hostId) : d.body;   // the log, Analysis and Legal pages scroll inside their own box, so their footer goes in there
+    const hostId = onMain ? '' : { log: 'logPage', analysis: 'anPage', legal: 'lglPage', print: 'prPage', undertaking: 'utPage' }[name], isLog = !!hostId, host = isLog ? d.getElementById(hostId) : d.body;   // the log, Analysis and Legal pages scroll inside their own box, so their footer goes in there
     if (!host) return;
     const crest = document.querySelector('.brandwrap img').src;
     const st = d.createElement('style'); st.textContent = FOOTER_CSS; d.head.appendChild(st);
@@ -1825,7 +1832,7 @@ show(location.hash.slice(1));
     const gate = document.getElementById('gate');
     if (gate && gate.classList.contains('on')) return null;
     if (frames.log.classList.contains('active')) { try { return frames.log.contentDocument.getElementById('lgQ'); } catch (e) { return null; } }
-    if (frames.analysis.classList.contains('active') || frames.legal.classList.contains('active')) return null;
+    if (frames.analysis.classList.contains('active') || frames.legal.classList.contains('active') || frames.undertaking.classList.contains('active')) return null;
     if (frames.results.classList.contains('active')) { try { return frames.results.contentDocument.getElementById('slipQuery'); } catch (e) { return null; } }
     const f = LASTTAB === 'exam' ? frames.exam : frames.registration;
     try { return f.contentDocument.getElementById(LASTTAB === 'exam' ? 'slipQuery' : 'query'); } catch (e) { return null; }
