@@ -60,7 +60,15 @@
 .utb-h{margin:27px 0 0;text-align:center;font-size:12px;font-weight:700;letter-spacing:1.6px}
 #utBody p{margin:10px 0 0;text-align:justify}
 #utBody p + p{margin-top:14px}
-.utb-mda{display:inline-block;width:210px;border-bottom:1px solid #111}
+.utb-mda{display:inline;padding:0 3px;border-bottom:1px solid #111;font-weight:700;background:rgba(196,150,42,.16);outline:none;cursor:text}
+.utb-mda:empty{display:inline-block;min-width:230px;line-height:18px;vertical-align:baseline}
+.utb-mda:empty::before{content:attr(data-ph);font-weight:400;color:#8a7a7e}
+.utb-mda:focus{background:rgba(196,150,42,.28);box-shadow:0 0 0 2px rgba(196,150,42,.55)}
+.utm{position:fixed;z-index:30;width:340px;max-width:92vw;max-height:290px;overflow:auto;margin:0;padding:4px;list-style:none;background:#fff;border:1px solid rgba(60,20,30,.15);border-radius:12px;box-shadow:0 14px 30px -10px rgba(53,13,24,.3);font-family:'DM Sans',Arial,sans-serif}
+.utm[hidden]{display:none}
+.utm li{padding:8px 10px;border-radius:8px;font-size:13px;line-height:1.35;cursor:pointer;color:#350d18}
+.utm li.on{background:rgba(196,150,42,.2)}
+.utm li b{font-weight:700;color:#6d1f2e}
 .utb-k{margin:27px 0 5px;font-size:11px;font-weight:700;letter-spacing:1.6px;color:#6d1f2e}
 #utBody .utb-k + p{margin-top:0}
 .utb-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.5px;line-height:16px}
@@ -73,7 +81,7 @@
 .utb-sig div{display:flex;align-items:flex-end;gap:6px;height:39px}
 .utb-sig div i{flex:1;margin-bottom:2px;border-bottom:1px solid #111}
 @media(max-width:860px){.ut-split{flex-direction:column;min-height:0}.ut-side{position:static;height:auto;flex:0 0 auto;border-right:0;border-bottom:3px solid #c4962a;box-shadow:none}}
-@media print{@page{size:A4;margin:0}#slipFooter,.ut-side{display:none!important}#utPage{position:static;overflow:visible;background:#fff}.ut-split{display:block;min-height:0}.ut-main{padding:0;background:#fff}.ut-fit{zoom:1!important}.pg{box-shadow:none;min-height:297mm}}
+@media print{.utm{display:none!important}.utb-mda,.utb-mda:focus{background:none;box-shadow:none}.utb-mda:empty::before{content:'';}@page{size:A4;margin:0}#slipFooter,.ut-side{display:none!important}#utPage{position:static;overflow:visible;background:#fff}.ut-split{display:block;min-height:0}.ut-main{padding:0;background:#fff}.ut-fit{zoom:1!important}.pg{box-shadow:none;min-height:297mm}}
 </style>
 </head>
 <body>
@@ -94,7 +102,7 @@
           <div id="utBody">
             <div class="utb-date">Date: <i></i></div>
             <h3 class="utb-h">COLLECTION OF EXAMINATION SCRIPTS WITHOUT PHYSICAL VERIFICATION</h3>
-            <p>It is the established procedure for the receiving Chief Examiner or authorised representative to verify the contents of examination script sack(s) before collection. This is to confirm the contents and reduce the risk of subsequent disputes concerning missing scripts or results. The representative of the <span class="utb-mda" id="utMda">&nbsp;</span> (MDA) has elected to collect the sack(s) without carrying out this verification.</p>
+            <p>It is the established procedure for the receiving Chief Examiner or authorised representative to verify the contents of examination script sack(s) before collection. This is to confirm the contents and reduce the risk of subsequent disputes concerning missing scripts or results. The representative of the <span class="utb-mda" id="utMda" contenteditable="true" spellcheck="false" role="combobox" aria-label="MDA collecting the scripts" aria-autocomplete="list" aria-expanded="false" aria-controls="utMdaList" data-ph="Type the MDA name"></span> (MDA) has elected to collect the sack(s) without carrying out this verification.</p>
             <div class="utb-k">SCRIPT DETAILS</div>
             <table class="utb-t"><colgroup><col style="width:21%"><col style="width:32%"><col style="width:28.5%"><col style="width:18.5%"></colgroup><thead><tr><th>Examination Day</th><th>Date</th><th>Examination</th><th>Declared Total</th></tr></thead><tbody id="utRows"></tbody></table>
             <div class="utb-k">UNDERTAKING</div>
@@ -106,6 +114,7 @@
       </div>
     </div>
   </div>
+  <ul class="utm" id="utMdaList" role="listbox" hidden></ul>
 </section>
 <script>
 (function () {
@@ -220,6 +229,56 @@
   window.sdUtSelected = function () { return (SAVED || []).filter(function (s) { return SEL[s.name]; }); };   // the picked subjects, with day, date and declared total: what the letter will be filled from
   window.renderUndertaking = renderUndertaking;
   renderUndertaking();
+  // ── MDA blank: type straight into the letter; the official list (js/mdas.js) suggests names. Free text is allowed. ──
+  var mda = document.getElementById('utMda'), ml = document.getElementById('utMdaList'), found = [], at = 0;
+  function norm(t) {   // lower case, "&" read as "and", punctuation ignored; map[i] is where letter i sits in the original
+    var out = '', map = [];
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i].toLowerCase(), add = c === '&' ? 'and' : /[a-z0-9]/.test(c) ? c : ' ';
+      for (var j = 0; j < add.length; j++) { if (add[j] === ' ' && (!out || out.slice(-1) === ' ')) continue; out += add[j]; map.push(i); }
+    }
+    return { s: out, map: map };
+  }
+  function keep() { try { P.sessionStorage.setItem('sd.utMda', mda.textContent); } catch (e) {} }
+  function shut() { ml.hidden = true; mda.setAttribute('aria-expanded', 'false'); }
+  function mark() { Array.prototype.forEach.call(ml.children, function (li, i) { li.classList.toggle('on', i === at); li.setAttribute('aria-selected', String(i === at)); if (i === at) li.scrollIntoView({ block: 'nearest' }); }); }
+  function suggest() {
+    var q = norm(mda.textContent).s.trim();
+    found = !q ? [] : (P.MDA_LIST || []).map(function (name) { var n = norm(name); return { name: name, map: n.map, i: n.s.indexOf(q), len: q.length }; })
+      .filter(function (m) { return m.i > -1; })
+      .sort(function (a, b) { return (a.i ? 1 : 0) - (b.i ? 1 : 0); }).slice(0, 8);
+    ml.textContent = ''; at = 0;
+    if (!found.length || (found.length === 1 && found[0].name === mda.textContent)) { shut(); return; }
+    found.forEach(function (m) {
+      var li = document.createElement('li'), from = m.map[m.i], to = m.map[m.i + m.len - 1] + 1, b = document.createElement('b');
+      li.setAttribute('role', 'option'); b.textContent = m.name.slice(from, to);
+      li.append(m.name.slice(0, from), b, m.name.slice(to)); ml.appendChild(li);
+    });
+    ml.hidden = false; mda.setAttribute('aria-expanded', 'true'); mark(); place();
+  }
+  function place() {   // under the line where the typing is
+    if (ml.hidden) return;
+    var rs = mda.getClientRects(), r = rs[rs.length - 1], first = rs[0];
+    ml.style.left = Math.max(8, Math.min(first.left, window.innerWidth - ml.offsetWidth - 8)) + 'px';
+    ml.style.top = (r.bottom + 6) + 'px';
+  }
+  function pick(i) {
+    if (!found[i]) return;
+    mda.textContent = found[i].name; keep(); shut();
+    var sel = window.getSelection(); sel.selectAllChildren(mda); sel.collapseToEnd();
+  }
+  mda.addEventListener('input', function () { if (!mda.textContent) mda.textContent = ''; keep(); suggest(); });
+  mda.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); if (!ml.hidden) pick(at); }
+    else if (ml.hidden) return;
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % found.length; mark(); }
+    else if (e.key === 'Escape') { e.preventDefault(); shut(); }
+  });
+  mda.addEventListener('paste', function (e) { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text').replace(/\\s+/g, ' ')); });
+  mda.addEventListener('blur', shut);
+  ml.addEventListener('mousedown', function (e) { e.preventDefault(); var li = e.target.closest('li'); if (li) pick(Array.prototype.indexOf.call(ml.children, li)); });
+  document.getElementById('utPage').addEventListener('scroll', place); window.addEventListener('resize', place);
+  try { mda.textContent = P.sessionStorage.getItem('sd.utMda') || ''; } catch (e) {}
   window.clearAll = function () {};   // the main page calls this on every frame when the search is cleared
 })();
 </script>
