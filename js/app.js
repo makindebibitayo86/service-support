@@ -15,7 +15,7 @@ const frames = {
 };
 let ROWS = null, HDR = [], SCORE_INFO = null;   // SCORE_INFO: set when the file has a Results sheet (see attachScores)
 var LASTTAB = 'registration';
-var SD_SUB = (location.hash === '#scoresheet') ? 'scoresheet' : null;   // the Score Sheet is its own address (#scoresheet) on top of the Print page
+var SD_SUB = (location.hash === '#scoresheet' || location.hash === '#returnsheet') ? location.hash.slice(1) : null;   // the overall return sheet has its own address too (#returnsheet)   // the Score Sheet is its own address (#scoresheet) on top of the Print page
 
 // ── Keep both slip panels the same height, so switching pages never changes the page length ──
 function syncPanelHeights() {   // each panel now ends where its own slip ends: clear any forced height
@@ -25,7 +25,7 @@ let _shT; function queueSyncPanels() { cancelAnimationFrame(_shT); _shT = reques
 window.queueSyncPanels = queueSyncPanels;
 // ── Navigation ──
 function show(page) {
-  if (page === 'scoresheet') { SD_SUB = 'scoresheet'; page = 'print'; }
+  if (page === 'scoresheet' || page === 'returnsheet') { SD_SUB = page; page = 'print'; }
   if (page === 'school' && !window.sdSchoolPick) {   // the school chosen survives a refresh or a sign-in (this tab only); with none remembered there is nothing to open
     try { window.sdSchoolPick = JSON.parse(sessionStorage.getItem('sd.schoolPick') || 'null'); } catch (e) { window.sdSchoolPick = null; }
     if (!window.sdSchoolPick) page = 'print';
@@ -98,7 +98,8 @@ function clearBoth() {
 document.querySelectorAll('.tab:not(#logBtn):not(#anBtn)').forEach(t => t.addEventListener('click', () => show(t.dataset.page)));
 window.sdRoute = h => { SD_SUB = h; if (CURPAGE !== 'print') return; const want = h || 'print'; if (location.hash !== '#' + want) history.pushState(null, '', '#' + want); };   // the Score Sheet tells the address when it opens or closes
 window.sdAllZonesReturn = () => {   // the Return sheet summary button on the All Zones summary page: opens the overall return sheet on the Print page
-  show('print');
+  history.pushState(null, '', '#returnsheet');
+  show('returnsheet');
   try { frames.print.contentWindow.sdAllZonesReturn(); } catch (e) {}
 };
 window.sdAllZonesSheet = () => {   // the Score sheet button on Overall attendance
@@ -108,9 +109,10 @@ window.sdAllZonesSheet = () => {   // the Score sheet button on Overall attendan
 };
 window.addEventListener('hashchange', () => {
   const h = location.hash.slice(1);
-  if (h === 'scoresheet') { show('print'); try { frames.print.contentWindow.sdMsSync(true); } catch (e) {} }
-  else if (h === 'print') { SD_SUB = null; show('print'); try { frames.print.contentWindow.sdMsSync(false); } catch (e) {} }
-  else { const sheetUp = SD_SUB; show(h); if (sheetUp) try { frames.print.contentWindow.sdMsSync(false); } catch (e) {} }   // browser Back from the Score Sheet to another page
+  if (h === 'returnsheet') { show(h); try { frames.print.contentWindow.sdRsSync(true); } catch (e) {} }
+  else if (h === 'scoresheet') { show('print'); try { frames.print.contentWindow.sdMsSync(true); } catch (e) {} }
+  else if (h === 'print') { SD_SUB = null; show('print'); try { frames.print.contentWindow.sdRsSync(false); frames.print.contentWindow.sdMsSync(false); } catch (e) {} }
+  else { const sheetUp = SD_SUB; show(h); if (sheetUp === 'returnsheet') try { frames.print.contentWindow.sdRsSync(false); } catch (e) {} else if (sheetUp) try { frames.print.contentWindow.sdMsSync(false); } catch (e) {} }   // browser Back from the Score Sheet to another page
 });
 
 
@@ -606,7 +608,7 @@ const FOOTER_CONFIG = {
   hours:    '',                     // e.g. 'Mon – Fri, 8:00am – 4:00pm'
   address:  '',                     // e.g. 'Secretariat, Ibadan, Oyo State'
   year:     2026,
-  version:  'v12.1',
+  version:  'v12.3',
   // Social icons under the about text. Paste each full profile link into url; leave url '' to fall back to the site's home page, delete a line to remove the icon.
   // email: uses the email above (mailto) when set; whatsapp: uses the number above.
   social: [
