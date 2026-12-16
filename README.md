@@ -50,6 +50,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v12.7**: Letter of Undertaking: loading skeleton while no register is loaded (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v12.6**: All Zones return sheet sidebar: table headings shortened to OFF and SUB-OFF so the coloured header stays inside the table (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v12.5**: All Zones return sheet: sidebar now looks and works like the zonal return sheet sidebar (zone arrows, staff category and Open hatched cells shown but switched off; Scripts collected table with Officers and Sub-Officers added up over every zone). New Summary button swaps the preview to the zonal Scripts collected summary added up over all zones, with its own Download Scripts PDF (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v12.4**: Overall return sheet: new Confirmed candidates column beside Scripts collected for every subject (sidebar, on-screen sheet and PDF), counted the same way as the zonal sheets (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
