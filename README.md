@@ -50,6 +50,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v12.1**: Legal pages brought up to date: new pages and saved data, Examiner file and its sharing rule, Vercel hosting, review date (`pages/legal.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v12.0**: Letter of Undertaking: removed the blank strip between the page and the footer (`js/app.js`, `slip-desk.html`, `README.md`)
 - **v11.9**: Letter of Undertaking: removed the day and date headings from the sidebar subject list (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v11.8**: Letter of Undertaking: removed the instruction text from the sidebar (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)

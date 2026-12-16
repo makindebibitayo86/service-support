@@ -1,7 +1,7 @@
 // Legal page: Disclaimer | Privacy & Data Protection | Terms of Use, each with its own scroll-spy contents list.
 // Stored as one HTML string and loaded into the f-legal iframe by slip-desk.html (same pattern as the other pages).
 // To change the wording, edit the text between the <section class="lgl-sec"> tags below.
-// Reviewed against the code of Slip Desk v1.68 (23 Nov 2026). When the app starts storing, sending or exporting data differently, update Privacy sections 2 and 3.
+// Reviewed against the code of Slip Desk v12.1 (16 Dec 2026). When the app starts storing, sending or exporting data differently, update Privacy sections 2 and 3.
 (window.SD_PAGES = window.SD_PAGES || {}).legal = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,11 +28,11 @@
   </div>
 <div class="lgl-panel" id="panel-disclaimer" role="tabpanel" aria-labelledby="tab-disclaimer" data-tab="disclaimer">
 <div class="lgl-grid">
-<div class="lgl-toc" role="navigation" aria-label="On this page: Disclaimer"><div class="lgl-toc-h">On this page</div><div class="lgl-prog" aria-hidden="true"><i></i></div><ol class="lgl-toc-list"><li><a href="#disc-1" data-sec="disc-1"><span class="n">1</span><span class="t">Restricted, internal tool</span></a></li><li><a href="#disc-2" data-sec="disc-2"><span class="n">2</span><span class="t">Where the information comes from</span></a></li><li><a href="#disc-3" data-sec="disc-3"><span class="n">3</span><span class="t">What a slip is, and is not</span></a></li><li><a href="#disc-4" data-sec="disc-4"><span class="n">4</span><span class="t">Analysis, lists and attendance sheets</span></a></li><li><a href="#disc-5" data-sec="disc-5"><span class="n">5</span><span class="t">Limits of responsibility</span></a></li></ol></div>
+<div class="lgl-toc" role="navigation" aria-label="On this page: Disclaimer"><div class="lgl-toc-h">On this page</div><div class="lgl-prog" aria-hidden="true"><i></i></div><ol class="lgl-toc-list"><li><a href="#disc-1" data-sec="disc-1"><span class="n">1</span><span class="t">Restricted, internal tool</span></a></li><li><a href="#disc-2" data-sec="disc-2"><span class="n">2</span><span class="t">Where the information comes from</span></a></li><li><a href="#disc-3" data-sec="disc-3"><span class="n">3</span><span class="t">What a slip is, and is not</span></a></li><li><a href="#disc-4" data-sec="disc-4"><span class="n">4</span><span class="t">Reports, records, sheets and letters</span></a></li><li><a href="#disc-5" data-sec="disc-5"><span class="n">5</span><span class="t">Limits of responsibility</span></a></li></ol></div>
 <article class="lgl-card">
 <section class="lgl-sec" id="disc-1" aria-labelledby="disc-1-h"><h2 id="disc-1-h"><span class="num" aria-hidden="true">1</span>Restricted, internal tool</h2>
-<p>Slip Desk is an <strong>internal administrative tool</strong> for authorised ICT and examination-administration staff of the Oyo State Civil / Public Service. It is not a public service and is not intended for use by candidates or any other person. Access is limited to officers assigned to this work, for the sole purpose of checking registration and payment status, printing candidates’ slips and preparing the analysis and attendance lists the examination needs.</p>
-<p>Slip Desk runs from files held at each station and has no central server of its own. The register file loaded at a station, not Slip Desk, remains the authority’s record.</p>
+<p>Slip Desk is an <strong>internal administrative tool</strong> for authorised ICT and examination-administration staff of the Oyo State Civil / Public Service. It is not a public service and is not intended for use by candidates or any other person. Access is limited to officers assigned to this work, for the sole purpose of checking registration and payment status, printing candidates’ slips, preparing the analysis, records, score sheets and return sheets the examination needs, and documenting the handover of examination scripts.</p>
+<p>Slip Desk may be opened from a web address hosted on Vercel or from files held at a station. Either way, the register file is loaded from the officer’s own device and the desk has no central database. The register file loaded at a station, not Slip Desk, remains the authority’s record.</p>
 </section>
 <section class="lgl-sec" id="disc-2" aria-labelledby="disc-2-h"><h2 id="disc-2-h"><span class="num" aria-hidden="true">2</span>Where the information comes from</h2>
 <ol>
@@ -47,15 +47,15 @@
 <p>The slip printed here is identical to the one a candidate holds, and must not be altered in any way. A slip is not, by itself, a guarantee of admission to the examination. Candidates must still present a valid means of identification, and the examining authority may refuse admission where a slip or identity cannot be verified. A slip with a pending payment is greyed out, marked as not valid and carries no QR code; it must not be issued.</p>
 <p>A confirmed Exam Slip carries a QR code made from the Exam Number, Payment Reference and Full Name printed on it, so that the printed details can be checked against the code. A slip whose QR code does not match its printed details is invalid and must be rejected at the exam centre. The passport photograph and the QR code are fetched from online services when the slip is shown (see Privacy, section 3). If either is missing, refer the slip to the supervising officer before it is issued.</p>
 </section>
-<section class="lgl-sec" id="disc-4" aria-labelledby="disc-4-h"><h2 id="disc-4-h"><span class="num" aria-hidden="true">4</span>Analysis, lists and attendance sheets</h2>
-<p>The Analysis and Print pages summarise the loaded register: counts by payment status, revenue records, breakdowns by zone, centre, MDA and school, and attendance and zone lists. The figures are only as good as the register. Flags such as possible duplicates (the same date of birth and name, in any order), subject mismatches and records with no examination number, photograph or phone number are <strong>prompts to check the register</strong>. They are not findings against a candidate or an officer, and nobody should be turned away or disciplined on a flag alone. Confirm with the supervising officer before acting.</p>
-<p>Lists printed or downloaded from these pages contain personal data and are covered by the Privacy &amp; data protection notice.</p>
+<section class="lgl-sec" id="disc-4" aria-labelledby="disc-4-h"><h2 id="disc-4-h"><span class="num" aria-hidden="true">4</span>Reports, records, sheets and letters</h2>
+<p>The Report, Analysis, Revenue and Records pages summarise the loaded register: counts by payment status, revenue records, breakdowns by zone, centre, MDA and school, and attendance and zone lists. The figures are only as good as the register. Flags such as possible duplicates (the same date of birth and name, in any order), subject mismatches and records with no examination number, photograph or phone number are <strong>prompts to check the register</strong>. They are not findings against a candidate or an officer, and nobody should be turned away or disciplined on a flag alone. Confirm with the supervising officer before acting.</p>
+<p>Return sheets and score sheets hold figures and marks typed in by officers or examiners, and these must be checked against the original scripts and papers. The Letter of Undertaking records that the collector accepted the scripts without verifying them; its declared total comes from the return sheets and should be checked before signing. Lists and files printed or downloaded from these pages contain personal data and are covered by the Privacy &amp; data protection notice.</p>
 </section>
 <section class="lgl-sec" id="disc-5" aria-labelledby="disc-5-h"><h2 id="disc-5-h"><span class="num" aria-hidden="true">5</span>Limits of responsibility</h2>
 <p>The Oyo State Government and the officers who operate this tool accept no responsibility for loss or inconvenience caused by errors in the register, an out-of-date register file, incorrect data entry, delayed or unconfirmed payments, power or network interruption, the online services behind the QR code and passport photographs being unavailable, a browser that has cleared its stored data, or any use of the tool other than as described here. Nothing in this notice limits any duty or liability that the law does not allow to be limited, including duties under the <strong>Nigeria Data Protection Act 2023</strong>.</p>
 <p>Sign-in, the idle lock and the activity log run inside the browser at each station. They discourage misuse and leave a trail, but they are not a substitute for controlling who can reach the computer and its files.</p>
 </section>
-<p class="lgl-note">Statutory references on this page are given in summary for the guidance of ICT staff and are not a substitute for the text of the laws or for legal advice. Confirm section numbers against the current consolidated text where it matters. These notices were last reviewed on 23 November 2026 against Slip Desk v1.68.</p>
+<p class="lgl-note">Statutory references on this page are given in summary for the guidance of ICT staff and are not a substitute for the text of the laws or for legal advice. Confirm section numbers against the current consolidated text where it matters. These notices were last reviewed on 16 December 2026 against Slip Desk v12.1.</p>
 </article>
 </div>
 </div>
@@ -73,7 +73,9 @@
 <li><span class="ref">Register copy</span> When a register is loaded, a full copy is kept in this browser so that a page refresh does not lose it. Closing the window or the automatic 5-minute lock does <strong>not</strong> remove it, and it can come back at the next sign-in on the same computer. It is removed when the officer signs out or uses <strong>Disconnect</strong> in the footer.</li>
 <li><span class="ref">Activity log</span> Kept in this browser. It records sign-ins and sign-outs, failed sign-ins, automatic locks, register loads, prints, downloads and every search, under the officer’s name. A search entry holds what was typed, the candidate’s name, payment reference, examination number and payment status, and which slip was opened. It stays until an administrator clears it. Any signed-in officer can download it as an Excel file, so a downloaded log is a personal-data file too.</li>
 <li><span class="ref">Officer profile and password</span> Name, title, phone, e-mail and photograph (set on the Profile page) and the hash of the officer’s own password are kept in this browser only. A profile file exported from the Profile page holds these details but never the password.</li>
-<li><span class="ref">Downloads</span> Excel and PDF files saved from the Analysis, Print and school pages, the Activity log and the Profile page go wherever the browser saves downloads, outside the control of the desk.</li>
+<li><span class="ref">Sheets and letters</span> Figures typed on return sheets and entries on score sheets are kept in this browser, and signing out or Disconnect does not remove them. The subject and MDA chosen for a Letter of Undertaking are kept only for the browser session.</li>
+<li><span class="ref">Examiner file</span> An HTML file (which can be zipped) made from a score sheet for an examiner to open on their own device. It carries the zone, subject and each candidate’s name, examination number and centre, and it leaves the control of the desk once sent. The examiner’s browser may keep what is entered in it.</li>
+<li><span class="ref">Downloads</span> Excel, PDF and HTML files saved from the slip, Report, Records, score sheet, return sheet and Letter of Undertaking pages, the Activity log and the Profile page go wherever the browser saves downloads, outside the control of the desk.</li>
 </ul>
 <p>Each computer holds its own register copy and its own log. There is no shared database behind the desk.</p>
 </section>
@@ -84,6 +86,7 @@
 <li><span class="ref">Google images</span> Passport photographs are fetched from Google (lh3.googleusercontent.com) using the photograph link held in the register, which points to a Google Drive file. The logo on the printed slip is fetched the same way. Google can see which image was requested.</li>
 <li><span class="ref">Connection lookup</span> The footer shows the station’s internet provider and approximate location. The lookup service (ipwho.is, then ipapi.co) sees the station’s IP address, and the provider’s own website and icons.duckduckgo.com may be asked for a logo. No candidate data is sent.</li>
 <li><span class="ref">Weather</span> Weather for Ibadan, from fixed coordinates, comes from api.open-meteo.com. No candidate or officer data is sent.</li>
+<li><span class="ref">Web hosting</span> When the desk is opened from the web, Vercel delivers its files and can see the station’s IP address and request details. The register file is read on the officer’s device and is not sent to Vercel.</li>
 <li><span class="ref">Code and fonts</span> The Excel and PDF tools (cdnjs.cloudflare.com) and the fonts (fonts.googleapis.com, fonts.gstatic.com) are loaded when the desk opens. No register data is sent.</li>
 <li><span class="ref">WhatsApp</span> The help-desk link (wa.me) is opened only when an officer clicks it.</li>
 </ul>
@@ -105,11 +108,12 @@
 <section class="lgl-sec" id="priv-5" aria-labelledby="priv-5-h"><h2 id="priv-5-h"><span class="num" aria-hidden="true">5</span>Rules for staff using this desk</h2>
 <ol>
 <li>Search only for candidates you have an official reason to look up. Do not browse the register. Every search is recorded under your name.</li>
-<li>Do not photograph, screenshot, copy, forward or share candidate details or slips through WhatsApp, personal e-mail, social media or personal storage, and do not paste them into any other website or online tool.</li>
+<li>Do not photograph, screenshot, copy, forward or share candidate details or slips through WhatsApp, personal e-mail, social media or personal storage, and do not paste them into any other website or online tool. The one exception is the Examiner file below.</li>
+<li>The Examiner file may be sent by WhatsApp only by the ICT department, and only to the examiner assigned to that sheet. Never send it to a group. Check the recipient before sending. The examiner must not forward it and must delete it when marking is complete.</li>
 <li>Keep the register file only on authorised devices. Delete downloaded copies when the work is complete. Do not leave a register file in the Slip Desk folder: a file named <strong>trial.xlsx</strong> beside slip-desk.html loads by itself when the desk opens, and register files must never be added to the project’s GitHub repository.</li>
 <li>Sign out at the end of your shift and whenever a computer is shared. Closing the window or letting the desk lock does not remove the register copy; signing out or using Disconnect does.</li>
 <li>Print only to a printer you control, collect printouts immediately, and give a slip only to the candidate or to a person the authority has approved. Check that a confirmed Exam Slip shows the photograph and the QR code before you hand it over.</li>
-<li>Your sign-ins, sign-outs, searches, prints and downloads are logged under your name. The log lists candidate names and references, so it is personal data. Lists and files you download from the Activity log, Analysis, Print or school pages also contain personal data: download them only as instructed, keep them on authorised devices, delete them when the work is complete, and never share or edit them.</li>
+<li>Your sign-ins, sign-outs, searches, prints and downloads are logged under your name. The log lists candidate names and references, so it is personal data. Lists and files you download from the Activity log, Report, Records, score sheet or return sheet pages also contain personal data: download them only as instructed, keep them on authorised devices, delete them when the work is complete, and never share or edit them.</li>
 <li>The desk locks itself after 5 minutes without activity, but do not rely on it. Press <strong>Clear</strong> and sign out when you step away. Do not leave a candidate’s details on screen.</li>
 <li>Report a lost device, an exposed register file, a misdirected printout or any other suspected breach to your supervising officer <strong>immediately</strong>. The authority has only 72 hours from becoming aware to report to the Commission, so delay is not acceptable.</li>
 </ol>
@@ -118,7 +122,7 @@
 <p>Candidate records are retained only as long as the examination process and the authority’s records policy require. A register copy at a station is removed at sign-out or Disconnect. The activity log is cleared only by an administrator, and only as the authority directs.</p>
 <p>Requests from candidates to see, correct or object to the use of their data must go to the Data Protection Officer. Officers at the desk must not handle them informally and must not confirm or discuss one person’s details with another.</p>
 </section>
-<p class="lgl-note">This notice describes what Slip Desk does with personal data and the rules that apply to the officers using it. It is not legal advice. These notices were last reviewed on 23 November 2026 against Slip Desk v1.68.</p>
+<p class="lgl-note">This notice describes what Slip Desk does with personal data and the rules that apply to the officers using it. It is not legal advice. These notices were last reviewed on 16 December 2026 against Slip Desk v12.1.</p>
 </article>
 </div>
 </div>
@@ -138,7 +142,7 @@
 </ol>
 </section>
 <section class="lgl-sec" id="terms-3" aria-labelledby="terms-3-h"><h2 id="terms-3-h"><span class="num" aria-hidden="true">3</span>Permitted use</h2>
-<p>The desk may be used only to look up a candidate’s registration and payment status, to print that candidate’s slip, and to prepare the analysis, revenue records and attendance lists needed to run the Oyo State 2026 Compulsory Examination. It may not be used for any other purpose.</p>
+<p>The desk may be used only to look up a candidate’s registration and payment status, to print that candidate’s slip, to prepare the reports, revenue records, candidate records, score sheets and return sheets, and to document the handover of scripts, as needed to run the Oyo State 2026 Compulsory Examination. It may not be used for any other purpose.</p>
 </section>
 <section class="lgl-sec" id="terms-4" aria-labelledby="terms-4-h"><h2 id="terms-4-h"><span class="num" aria-hidden="true">4</span>Not permitted</h2>
 <ol>
@@ -165,7 +169,7 @@
 <section class="lgl-sec" id="terms-6" aria-labelledby="terms-6-h"><h2 id="terms-6-h"><span class="num" aria-hidden="true">6</span>General</h2>
 <p>These terms are governed by the laws of the Federal Republic of Nigeria and of Oyo State. The authority may update them at any time, and the version shown on this desk is the one that applies. Slip Desk is updated from time to time; the version number in the footer shows which release you are using. If any part of these terms is found unenforceable, the rest remains in force.</p>
 </section>
-<p class="lgl-note">The Cybercrimes (Prohibition, Prevention, etc.) Act 2015 was amended by the Cybercrimes (Prohibition, Prevention, etc.) (Amendment) Act 2024, signed on 28 February 2024. Section numbers above follow the 2015 Act and should be confirmed against the current consolidated text. These notices were last reviewed on 23 November 2026 against Slip Desk v1.68.</p>
+<p class="lgl-note">The Cybercrimes (Prohibition, Prevention, etc.) Act 2015 was amended by the Cybercrimes (Prohibition, Prevention, etc.) (Amendment) Act 2024, signed on 28 February 2024. Section numbers above follow the 2015 Act and should be confirmed against the current consolidated text. These notices were last reviewed on 16 December 2026 against Slip Desk v12.1.</p>
 </article>
 </div>
 </div>
