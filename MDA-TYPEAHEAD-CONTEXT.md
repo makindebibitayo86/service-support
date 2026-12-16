@@ -17,6 +17,7 @@ On the Letter of Undertaking page, the person types the name of the MDA that is 
 - The sheet heading (crest, organisation, exam title, LETTER OF UNDERTAKING, double rule) is finished. The spacing fix shipped as v10.8.
 - The letter wording, script table and signature blocks are on the sheet (v11.0). The MDA blank is `<span id="utMda">` (class `utb-mda`). `drawBody(doc)` draws the PDF body from the positions on screen (v11.4).
 - Decided: one subject per letter (v11.1), so the table has one row. This replaces the several-subjects wording further down.
+- Decided: signing boxes have only Name, Designation and Signature & Date, with no stamp (v11.7). This replaces the boxes in the sample below.
 - Decided: no "To:" line; the Date line is left blank to write on.
 - The PDF is drawn by hand with jsPDF. `drawHeading()` reads positions off the on-screen sheet, so `drawBody()` must draw the wording itself, with line wrapping.
 - The MDA list is `mdas.js` from another project. It sets `window.MDA_LIST` to an array of 93 names, in the spreadsheet's own spelling (including its quirks, for example "Bureau Of Physical Panning..."). Do not "correct" names in code. Correct them in the list file.

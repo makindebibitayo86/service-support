@@ -606,7 +606,7 @@ const FOOTER_CONFIG = {
   hours:    '',                     // e.g. 'Mon – Fri, 8:00am – 4:00pm'
   address:  '',                     // e.g. 'Secretariat, Ibadan, Oyo State'
   year:     2026,
-  version:  'v11.6',
+  version:  'v12.0',
   // Social icons under the about text. Paste each full profile link into url; leave url '' to fall back to the site's home page, delete a line to remove the icon.
   // email: uses the email above (mailto) when set; whatsapp: uses the number above.
   social: [
@@ -986,7 +986,7 @@ function addFooter(name, onMain) {   // onMain: the footer of the Profile page, 
     if (onMain) { f.style.marginTop = '28px'; f.style.flex = 'none'; }
     else if (isLog) f.style.marginTop = '28px';
     else { const cs = d.defaultView.getComputedStyle(d.body); f.style.margin = '2rem -' + cs.paddingRight + ' -' + cs.paddingBottom + ' -' + cs.paddingLeft; }
-    if (name === 'school') f.style.marginTop = '0';   // the School page is one full-screen block (options + sheet): the footer sits flush under it, no strip of page background between them
+    if (name === 'school' || name === 'undertaking') f.style.marginTop = '0';   // the School and Undertaking pages are each one full-screen block (options + sheet): the footer sits flush under it, no strip of page background between them
     if (onMain) host.insertBefore(f, d.querySelector('main').nextSibling); else host.appendChild(f);   // the Profile footer goes right under <main>
     // Register box: click the register row and the box swaps to an upload area (nothing opens the explorer yet); only the area itself opens the picker.
     // Drag a file over the box and the same area opens by itself and takes the drop.

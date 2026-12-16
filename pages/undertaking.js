@@ -31,7 +31,6 @@
 .ut-gl button{border:0;background:none;padding:0;font:600 11px 'DM Sans',Arial,sans-serif;letter-spacing:0;text-transform:none;color:#6d1f2e;cursor:pointer}
 .ut-gl button:hover{text-decoration:underline}.ut-gl button:focus-visible{outline:2px solid #c4962a;outline-offset:2px;border-radius:3px}
 .ut-opts{display:flex;flex-direction:column;gap:4px}
-.ut-dg{margin:6px 0 -1px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c4962a}.ut-dg:first-child{margin-top:0}
 .ut-o{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:38px;padding:0 13px;border:0;border-radius:10px;background:#f6f0f1;font:600 13px 'DM Sans',Arial,sans-serif;color:#350d18;cursor:pointer;text-align:left}
 .ut-o:hover:not(.on){background:#ecdfe2}
 .ut-o:focus-visible{outline:none;box-shadow:0 0 0 3.5px rgba(196,150,42,.4)}
@@ -79,7 +78,7 @@
 .utb-sigs{display:grid;grid-template-columns:1fr 1fr;gap:21px;margin-top:36px}
 .utb-sig{padding:14px 17px 16px;border:1px solid #777;font-size:11.5px}
 .utb-sig b{display:block;font-size:11px;letter-spacing:1.5px}
-.utb-sig div{display:flex;align-items:flex-end;gap:6px;height:39px}
+.utb-sig div{display:flex;align-items:flex-end;gap:6px;height:46px}
 .utb-sig div i{flex:1;margin-bottom:2px;border-bottom:1px solid #111}
 @media(max-width:860px){.ut-split{flex-direction:column;min-height:0}.ut-side{position:static;height:auto;flex:0 0 auto;border-right:0;border-bottom:3px solid #c4962a;box-shadow:none}}
 @media print{.utm{display:none!important}.utb-mda,.utb-mda:focus{background:none;box-shadow:none}.utb-mda:empty::before{content:'';}@page{size:A4;margin:0}#slipFooter,.ut-side{display:none!important}#utPage{position:static;overflow:visible;background:#fff}.ut-split{display:block;min-height:0}.ut-main{padding:0;background:#fff}.ut-fit{zoom:1!important}.pg{box-shadow:none;min-height:297mm}}
@@ -92,7 +91,6 @@
       <button type="button" class="lg-btn ghost" id="utBack"><span class="arw arw-l" aria-hidden="true">&larr;</span> Back</button>
       <div class="ut-ttl"><span class="ut-k">Legal document</span><h2>Letter of Undertaking</h2><span class="ut-sub">To be signed by the collector and the supervising officer</span></div>
       <div class="ut-grp"><div class="ut-gl"><span id="utSl">Subject</span><button type="button" id="utClr" hidden>Clear</button></div><div class="ut-opts" id="utSubs" role="group" aria-labelledby="utSl"></div></div>
-      <p class="ut-tip">Pick the subject this letter concerns (one per letter). The figure beside each is the declared total of scripts from the return sheets.</p>
       <div class="ut-dl"><button type="button" class="lg-btn" id="utPrint"><span class="arw arw-d" aria-hidden="true">&#11015;</span> Download PDF</button><div class="ut-time" id="utTime"></div></div>
     </aside>
     <div class="ut-main">
@@ -109,7 +107,7 @@
             <div class="utb-k">UNDERTAKING</div>
             <p>I, the undersigned collector, acknowledge that the above total is the quantity declared by the releasing organisation and that I have chosen to receive the scripts without physically verifying their actual contents. I hereby accept responsibility for their custody, safekeeping and accounting from the point of collection. Any shortage or discrepancy arising during my custody shall be the responsibility of the receiving party. The releasing organisation shall not be held responsible for any post-handover discrepancy solely by reference to the declared total, where verification was declined.</p>
             <p>By signing below, both parties confirm that this document records the circumstances of the handover. This undertaking shall be signed before the scripts are released.</p>
-            <div class="utb-sigs"><div class="utb-sig"><b>RECEIVING OFFICER / COLLECTOR</b><div>Name:<i></i></div><div>Designation:<i></i></div><div>Signature:<i></i></div><div>Date:<i></i></div><div>Official Stamp:<i></i></div></div><div class="utb-sig"><b>RELEASING OFFICER</b><div>Name:<i></i></div><div>Designation:<i></i></div><div>Signature:<i></i></div><div>Date:<i></i></div><div>Official Stamp:<i></i></div></div></div>
+            <div class="utb-sigs"><div class="utb-sig"><b>RECEIVING OFFICER / COLLECTOR</b><div>Name:<i></i></div><div>Designation:<i></i></div><div>Signature & Date:<i></i></div></div><div class="utb-sig"><b>RELEASING OFFICER</b><div>Name:<i></i></div><div>Designation:<i></i></div><div>Signature & Date:<i></i></div></div></div>
           </div>
         </section>
       </div>
@@ -259,13 +257,9 @@
       var p = document.createElement('p'); p.className = 'ut-none'; p.textContent = 'The subjects appear here once the register is loaded.'; subsBox.appendChild(p);
       showClr(); drawRows(); return;
     }
-    var names = {}, day = '';
+    var names = {};
     subs.forEach(function (s) {
       names[s.name] = 1;
-      if (s.day !== day) {
-        day = s.day;
-        var h = document.createElement('div'); h.className = 'ut-dg'; h.textContent = s.dayLabel + (s.date ? ' · ' + s.date : ''); subsBox.appendChild(h);
-      }
       var b = document.createElement('button'), on = !!SEL[s.name];
       b.type = 'button'; b.className = 'ut-o' + (on ? ' on' : ''); b.setAttribute('aria-pressed', String(on)); b.dataset.n = s.name;
       var a = document.createElement('span'); a.textContent = s.name;

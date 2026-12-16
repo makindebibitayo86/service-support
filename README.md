@@ -50,6 +50,10 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v12.0**: Letter of Undertaking: removed the blank strip between the page and the footer (`js/app.js`, `slip-desk.html`, `README.md`)
+- **v11.9**: Letter of Undertaking: removed the day and date headings from the sidebar subject list (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
+- **v11.8**: Letter of Undertaking: removed the instruction text from the sidebar (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
+- **v11.7**: Letter of Undertaking signing boxes: Name, Designation and Signature & Date only, evenly spaced; Official Stamp removed (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`, `MDA-TYPEAHEAD-CONTEXT.md`)
 - **v11.6**: Letter of Undertaking, step 6 of 6: Clear empties the subject and the MDA; the page redraws when the register changes while it is open; very long MDA entries stay on the page (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`, `MDA-TYPEAHEAD-CONTEXT.md`)
 - **v11.5**: Letter of Undertaking: more space above the title, Script Details and Undertaking (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v11.4**: Letter of Undertaking, step 5 of 6: Download PDF now has the whole letter as on screen: MDA name, script table and signature boxes (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`, `MDA-TYPEAHEAD-CONTEXT.md`)
