@@ -54,7 +54,24 @@
 .ut-ttl{font:700 14px/1.25 "Times New Roman",Times,serif;color:#111;margin:.2mm 0}
 .ut-sub{font:700 10px/1.45 Arial,Helvetica,sans-serif;letter-spacing:1.5px;color:#111}
 .ut-rule{margin:1.6mm 0 0}.ut-rule i{display:block;height:.25mm;background:#6d1f2e}.ut-rule i+i{margin-top:.45mm}
-#utBody{flex:1 1 auto}
+#utBody{flex:1 1 auto;font-size:12.5px;line-height:22px}
+.utb-date{display:flex;align-items:flex-end;gap:7px;margin-top:22px;font-weight:700}
+.utb-date i{width:230px;margin-bottom:3px;border-bottom:1px solid #111}
+.utb-h{margin:27px 0 0;text-align:center;font-size:12px;font-weight:700;letter-spacing:1.6px}
+#utBody p{margin:10px 0 0;text-align:justify}
+#utBody p + p{margin-top:14px}
+.utb-mda{display:inline-block;width:210px;border-bottom:1px solid #111}
+.utb-k{margin:27px 0 5px;font-size:11px;font-weight:700;letter-spacing:1.6px;color:#6d1f2e}
+#utBody .utb-k + p{margin-top:0}
+.utb-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.5px;line-height:16px}
+.utb-t th,.utb-t td{height:38px;padding:4px 11px;border:1px solid #777;text-align:left}
+.utb-t th{background:#f1e7e9}
+.utb-t tr > :last-child{text-align:right}
+.utb-sigs{display:grid;grid-template-columns:1fr 1fr;gap:21px;margin-top:36px}
+.utb-sig{padding:14px 17px 16px;border:1px solid #777;font-size:11.5px}
+.utb-sig b{display:block;font-size:11px;letter-spacing:1.5px}
+.utb-sig div{display:flex;align-items:flex-end;gap:6px;height:39px}
+.utb-sig div i{flex:1;margin-bottom:2px;border-bottom:1px solid #111}
 @media(max-width:860px){.ut-split{flex-direction:column;min-height:0}.ut-side{position:static;height:auto;flex:0 0 auto;border-right:0;border-bottom:3px solid #c4962a;box-shadow:none}}
 @media print{@page{size:A4;margin:0}#slipFooter,.ut-side{display:none!important}#utPage{position:static;overflow:visible;background:#fff}.ut-split{display:block;min-height:0}.ut-main{padding:0;background:#fff}.ut-fit{zoom:1!important}.pg{box-shadow:none;min-height:297mm}}
 </style>
@@ -65,8 +82,8 @@
     <aside class="ut-side" aria-label="Letter of Undertaking options">
       <button type="button" class="lg-btn ghost" id="utBack"><span class="arw arw-l" aria-hidden="true">&larr;</span> Back</button>
       <div class="ut-ttl"><span class="ut-k">Legal document</span><h2>Letter of Undertaking</h2><span class="ut-sub">To be signed by the collector and the supervising officer</span></div>
-      <div class="ut-grp"><div class="ut-gl"><span id="utSl">Subjects</span><button type="button" id="utClr" hidden>Clear</button></div><div class="ut-opts" id="utSubs" role="group" aria-labelledby="utSl"></div></div>
-      <p class="ut-tip">Pick the subjects this letter concerns. The figure beside each is the declared total of scripts from the return sheets.</p>
+      <div class="ut-grp"><div class="ut-gl"><span id="utSl">Subject</span><button type="button" id="utClr" hidden>Clear</button></div><div class="ut-opts" id="utSubs" role="group" aria-labelledby="utSl"></div></div>
+      <p class="ut-tip">Pick the subject this letter concerns (one per letter). The figure beside each is the declared total of scripts from the return sheets.</p>
       <div class="ut-dl"><button type="button" class="lg-btn" id="utPrint"><span class="arw arw-d" aria-hidden="true">&#11015;</span> Download PDF</button><div class="ut-time" id="utTime"></div></div>
     </aside>
     <div class="ut-main">
@@ -74,7 +91,17 @@
         <section class="pg" id="utSheet" aria-label="Letter of Undertaking, A4 sheet">
           <div class="ut-hd"><img id="utCrest" alt=""><div class="ut-tx"><div class="ut-org" id="utOrg">Oyo State Civil / Public Service</div><div class="ut-ttl" id="utTtl">2026 Compulsory Confirmation Examination</div><div class="ut-sub" id="utSub">LETTER OF UNDERTAKING</div></div></div>
           <div class="ut-rule"><i></i><i></i></div>
-          <div id="utBody"></div>
+          <div id="utBody">
+            <div class="utb-date">Date: <i></i></div>
+            <h3 class="utb-h">COLLECTION OF EXAMINATION SCRIPTS WITHOUT PHYSICAL VERIFICATION</h3>
+            <p>It is the established procedure for the receiving Chief Examiner or authorised representative to verify the contents of examination script sack(s) before collection. This is to confirm the contents and reduce the risk of subsequent disputes concerning missing scripts or results. The representative of the <span class="utb-mda" id="utMda">&nbsp;</span> (MDA) has elected to collect the sack(s) without carrying out this verification.</p>
+            <div class="utb-k">SCRIPT DETAILS</div>
+            <table class="utb-t"><colgroup><col style="width:21%"><col style="width:32%"><col style="width:28.5%"><col style="width:18.5%"></colgroup><thead><tr><th>Examination Day</th><th>Date</th><th>Examination</th><th>Declared Total</th></tr></thead><tbody id="utRows"></tbody></table>
+            <div class="utb-k">UNDERTAKING</div>
+            <p>I, the undersigned collector, acknowledge that the above total is the quantity declared by the releasing organisation and that I have chosen to receive the scripts without physically verifying their actual contents. I hereby accept responsibility for their custody, safekeeping and accounting from the point of collection. Any shortage or discrepancy arising during my custody shall be the responsibility of the receiving party. The releasing organisation shall not be held responsible for any post-handover discrepancy solely by reference to the declared total, where verification was declined.</p>
+            <p>By signing below, both parties confirm that this document records the circumstances of the handover. This undertaking shall be signed before the scripts are released.</p>
+            <div class="utb-sigs"><div class="utb-sig"><b>RECEIVING OFFICER / COLLECTOR</b><div>Name:<i></i></div><div>Designation:<i></i></div><div>Signature:<i></i></div><div>Date:<i></i></div><div>Official Stamp:<i></i></div></div><div class="utb-sig"><b>RELEASING OFFICER</b><div>Name:<i></i></div><div>Designation:<i></i></div><div>Signature:<i></i></div><div>Date:<i></i></div><div>Official Stamp:<i></i></div></div></div>
+          </div>
         </section>
       </div>
     </div>
@@ -141,21 +168,31 @@
     }, 30);
   }
   document.getElementById('utPrint').addEventListener('click', pdf);
-  // ── Subjects: the papers this letter concerns, in timetable order, with the declared total of scripts for each.
-  //    They come from the Print page (the same nine subjects and totals as the Return sheet summary). Several can be picked. ──
+  // ── Subjects: the paper this letter concerns, listed in timetable order with the declared total of scripts for each.
+  //    They come from the Print page (the same nine subjects and totals as the Return sheet summary). One is picked per letter. ──
   var SEL = {}, SAVED = null;
   try { SEL = JSON.parse(P.sessionStorage.getItem('sd.utSel') || '{}') || {}; } catch (e) { SEL = {}; }
   var subsBox = document.getElementById('utSubs'), clr = document.getElementById('utClr');
   function figure(n) { return n === null || n === undefined ? '–' : Number(n).toLocaleString('en-US'); }   // a dash: no figure recorded yet for that paper
   function save() { try { P.sessionStorage.setItem('sd.utSel', JSON.stringify(SEL)); } catch (e) {} }
+  function drawRows() {   // the picked subject's row; a blank row to write on when none is picked
+    var tb = document.getElementById('utRows'), list = window.sdUtSelected();
+    tb.textContent = '';
+    (list.length ? list : [null]).forEach(function (s) {
+      var tr = document.createElement('tr');
+      (s ? [s.dayLabel, s.date, s.name, figure(s.total)] : ['', '', '', '']).forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  }
   function renderUndertaking() {
     var subs = [];
     try { subs = P.document.getElementById('f-print').contentWindow.sdUndertakingSubjects() || []; } catch (e) { subs = []; }
     SAVED = subs;
+    Object.keys(SEL).slice(1).forEach(function (k) { delete SEL[k]; });   // only one pick is kept
     subsBox.textContent = '';
     if (!subs.length) {
       var p = document.createElement('p'); p.className = 'ut-none'; p.textContent = 'The subjects appear here once the register is loaded.'; subsBox.appendChild(p);
-      clr.hidden = true; return;
+      clr.hidden = true; drawRows(); return;
     }
     var names = {}, day = '';
     subs.forEach(function (s) {
@@ -172,15 +209,16 @@
     });
     Object.keys(SEL).forEach(function (k) { if (!names[k]) delete SEL[k]; });   // a picked subject that is no longer listed drops out
     clr.hidden = !Object.keys(SEL).length;
+    drawRows();
   }
   subsBox.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button[data-n]'); if (!b) return;
-    var n = b.dataset.n; if (SEL[n]) delete SEL[n]; else SEL[n] = 1;
+    var n = b.dataset.n; var was = SEL[n]; SEL = {}; if (!was) SEL[n] = 1;   // one subject per letter: picking another replaces it
     save(); renderUndertaking();
   });
   clr.addEventListener('click', function () { SEL = {}; save(); renderUndertaking(); });
-  window.renderUndertaking = renderUndertaking;
   window.sdUtSelected = function () { return (SAVED || []).filter(function (s) { return SEL[s.name]; }); };   // the picked subjects, with day, date and declared total: what the letter will be filled from
+  window.renderUndertaking = renderUndertaking;
   renderUndertaking();
   window.clearAll = function () {};   // the main page calls this on every frame when the search is cleared
 })();

@@ -50,6 +50,8 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v11.1**: Letter of Undertaking: one subject per letter; picking another replaces the first (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`, `MDA-TYPEAHEAD-CONTEXT.md`)
+- **v11.0**: Letter of Undertaking, step 2 of 6: the wording, the script table (one row per picked subject) and the two signature blocks are on the sheet; the PDF still has the heading only (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`, `MDA-TYPEAHEAD-CONTEXT.md`)
 - **v10.9**: Letter of Undertaking, MDA type-assist step 1 of 6: the list of 93 MDAs is now loaded with the app (`js/mdas.js`, `window.MDA_LIST`); nothing changes on screen yet (`js/mdas.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v10.8**: Letter of Undertaking heading: equal spacing between the three lines (the sidebar's `.ut-sub` margin no longer leaks onto the sheet) (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v10.2**: All Zones summary page: new Legal button beside Return sheet summary (button only; the standalone Legal page and its click action come next) (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
