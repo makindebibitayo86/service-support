@@ -49,6 +49,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v10.8**: Letter of Undertaking heading: equal spacing between the three lines (the sidebar's `.ut-sub` margin no longer leaks onto the sheet) (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v10.2**: All Zones summary page: new Legal button beside Return sheet summary (button only; the standalone Legal page and its click action come next) (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v10.1**: Overall return sheet (step 3 of 4): Download PDF button, one portrait A4 page in the same style as the zonal Scripts collected PDF, with an entry in the activity log (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v10.0**: Overall return sheet: removed the "Total scripts collected" footer row; the table is the nine subject rows only (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)

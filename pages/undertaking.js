@@ -24,7 +24,7 @@
 .ut-side .lg-btn:focus-visible{outline:none;box-shadow:0 0 0 3.5px rgba(196,150,42,.4)}
 .ut-k{display:block;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7d6c70}
 .ut-ttl h2{margin:3px 0 0;text-align:center;font:600 28px/1.1 'Crimson Pro',Georgia,serif;letter-spacing:-.018em;color:#350d18}
-.ut-sub{display:block;margin-top:6px;font-size:12.5px;line-height:1.45;color:#5c4a4e;text-align:center}
+.ut-side .ut-sub{display:block;margin-top:6px;font-size:12.5px;line-height:1.45;color:#5c4a4e;text-align:center}
 .ut-tip{margin:0;font-size:12px;color:#7d6c70;line-height:1.5}
 .ut-grp{display:flex;flex-direction:column;gap:7px}
 .ut-gl{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#7d6c70}
