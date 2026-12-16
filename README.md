@@ -37,6 +37,7 @@ js/
   upload-panel.js     "Load register" panel (browse, drag and drop, progress)
   nav-notch.js        Idle notch (tab bar -> countdown / clock / weather)
   sync.js             Small helper (dims page when a navbar dropdown is open)
+  mdas.js             The official list of 93 Oyo State MDAs (names in the spreadsheet's spelling), used by the MDA type-assist on the Letter of Undertaking
   slip-assets.js      Pictures the slip PDFs need (Oyo State logo) stored inside the code, so the PDF works when opened by double-click
 pages/                One file per page: registration, exam, results, analysis, attendance, school, log, legal, print (analysis holds Analysis and Revenue; print holds Report, Records and Others; attendance is the All Zones page; school is a single exam centre)
 assets/               Crest, sign-in backgrounds, staff avatars
@@ -49,6 +50,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v10.9**: Letter of Undertaking, MDA type-assist step 1 of 6: the list of 93 MDAs is now loaded with the app (`js/mdas.js`, `window.MDA_LIST`); nothing changes on screen yet (`js/mdas.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v10.8**: Letter of Undertaking heading: equal spacing between the three lines (the sidebar's `.ut-sub` margin no longer leaks onto the sheet) (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v10.2**: All Zones summary page: new Legal button beside Return sheet summary (button only; the standalone Legal page and its click action come next) (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v10.1**: Overall return sheet (step 3 of 4): Download PDF button, one portrait A4 page in the same style as the zonal Scripts collected PDF, with an entry in the activity log (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
