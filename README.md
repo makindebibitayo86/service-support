@@ -51,6 +51,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v16.0**: Documents dropdown: an icon on each link; dropdown menus no longer show a gold side bar on the open page (`slip-desk.html`, `css/04-tab-drop.css`, `js/app.js`, `README.md`)
 - **v15.9**: navbar: Registration Slip, Exam Slip and Results are now one **Documents** dropdown (`slip-desk.html`, `js/app.js`, `js/nav-notch.js`, `js/sync.js`, `js/profile.js`, `README.md`)
 - **v15.8**: loading skeletons everywhere: one clearer shimmer (darker base, bright sweep) that keeps moving even when the computer's "reduce motion" setting is on; the Registration, Exam and Results slips now show shimmer bars in their empty fields (names, numbers, scores, payment details) instead of plain dashes; table-row skeleton bars on the preview, score sheet and zonal return skeletons now shimmer too (`css/13-print-page.css`, `js/print/screen-overall-return.js`, `pages/registration.js`, `pages/exam.js`, `pages/results.js`, `pages/analysis.js`, `pages/attendance.js`, `pages/school.js`, `pages/undertaking.js`, `pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v15.7**: Records tab loading skeleton: removed the extra Records table that the loaded page never shows (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)

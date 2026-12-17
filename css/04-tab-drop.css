@@ -29,5 +29,8 @@
 .an-menu button b{font-size:14px;font-weight:700}
 .an-menu button span{font-size:11.5px;color:#7d6c70;font-weight:500}
 .an-menu button:hover,.an-menu button:focus-visible{background:#f9f0f2;outline:none}
-.an-menu button.on{background:rgba(196,150,42,.16);box-shadow:inset 3px 0 0 #c4962a}
+.an-menu button.on{background:rgba(196,150,42,.16)}
+#docPop .an-menu button{display:grid;grid-template-columns:36px 1fr;column-gap:12px;align-items:center;justify-items:start}
+#docPop .doc-ico{grid-row:1/3;width:36px;height:36px;box-sizing:border-box;padding:8px;border-radius:10px;background:#f5e6ea;fill:none;stroke:#6d1f2e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#docPop button.on .doc-ico{background:#6d1f2e;stroke:#fff}
 @media(max-width:860px){.anpop{left:12px!important;transform:none}}
