@@ -51,6 +51,8 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v17.1**: sign-in: new photo for Makinde, and a photo added for Jegede (`assets/avatars/makinde.jpg`, `assets/avatars/jegede.jpg`, `js/gate.js`, `js/app.js`, `slip-desk.html`, `README.md`)
+- **v17.0**: sign-in: new photos for Ogunranti and Olawoore (`assets/avatars/ogunranti.jpg`, `assets/avatars/olawoore.jpg`, `js/gate.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v16.9**: footer: the "Service Support · IT support tool" line and the copyright line swap places in the bottom bar (`js/app.js`, `slip-desk.html`, `README.md`)
 - **v16.8**: dropdowns: no divider line against the highlighted row (`css/04-tab-drop.css`, `css/11-profile.css`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v16.7**: account menu: the same thin line between rows, clear of the icons (`css/11-profile.css`, `js/app.js`, `slip-desk.html`, `README.md`)
