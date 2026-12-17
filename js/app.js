@@ -608,7 +608,7 @@ const FOOTER_CONFIG = {
   hours:    '',                     // e.g. 'Mon – Fri, 8:00am – 4:00pm'
   address:  '',                     // e.g. 'Secretariat, Ibadan, Oyo State'
   year:     2026,
-  version:  'v16.8',
+  version:  'v16.9',
   // Social icons under the about text. Paste each full profile link into url; leave url '' to fall back to the site's home page, delete a line to remove the icon.
   // email: uses the email above (mailto) when set; whatsapp: uses the number above.
   social: [
@@ -776,9 +776,10 @@ const FOOTER_CSS = `
 @media(prefers-reduced-motion:reduce){#slipFooter .social a{transition:none}#slipFooter .social a:hover{transform:none}}
 #slipFooter .ft-legal{border-top:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.2)}
 #slipFooter .ft-bar{max-width:1500px;margin:0 auto;padding:12px 14px 22px;display:flex;align-items:center;gap:10px 24px;font-size:12px;color:rgba(255,255,255,.6)}
-#slipFooter .ft-ver{flex:1 1 auto;text-align:center}
+#slipFooter .ft-ver{flex:none;text-align:left}
+#slipFooter .ft-copy{flex:1 1 auto;text-align:center}
 #slipFooter .ft-top{flex:none}
-@media(max-width:900px){#slipFooter .ft-bar{flex-direction:column;align-items:flex-start}#slipFooter .ft-ver{flex:none;text-align:left}}
+@media(max-width:900px){#slipFooter .ft-bar{flex-direction:column;align-items:flex-start}#slipFooter .ft-ver,#slipFooter .ft-copy{flex:none;text-align:left}}
 @media(max-width:980px){#slipFooter .ft-main{grid-template-columns:1fr 1fr;gap:30px}}
 @media(max-width:560px){#slipFooter .ft-main{grid-template-columns:1fr;padding:30px 14px 20px}}
 @media print{#slipFooter{display:none !important}}`;
@@ -866,8 +867,8 @@ function footerHTML(crest) {
 </div>
 <div class="ft-legal">
 <div class="ft-bar">
-  <span>© ${c.year} ${c.org}.</span>
   <span class="ft-ver">SERVICE SUPPORT · IT support tool · ${c.version}</span>
+  <span class="ft-copy">© ${c.year} ${c.org}.</span>
   <span class="ft-top"><button class="lnk" data-top="1"><span class="arw arw-u" aria-hidden="true">↑</span> Back to top</button></span>
 </div></div>`;
 }
