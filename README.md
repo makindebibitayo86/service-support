@@ -50,6 +50,8 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v15.7**: Records tab loading skeleton: removed the extra Records table that the loaded page never shows (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
+- **v15.6**: All Zones Summary Records table, before anything is picked: 10 blank rows instead of 25, no Rows/Prev/Next bar, "No." column heading, like the Report table (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v15.5**: All Zones Summary: top buttons reordered to Summary, Scoresheet, Legal, Print, on the page and its skeleton (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v15.4**: page title is now "All Zones Summary" (`pages/attendance.js`, `pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v15.3**: All Zones summary loading skeleton: titles, descriptions, buttons, labels and table headings now show as real text; only register figures shimmer (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
