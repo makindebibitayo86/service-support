@@ -608,7 +608,7 @@ const FOOTER_CONFIG = {
   hours:    '',                     // e.g. 'Mon – Fri, 8:00am – 4:00pm'
   address:  '',                     // e.g. 'Secretariat, Ibadan, Oyo State'
   year:     2026,
-  version:  'v12.9',
+  version:  'v13.0',
   // Social icons under the about text. Paste each full profile link into url; leave url '' to fall back to the site's home page, delete a line to remove the icon.
   // email: uses the email above (mailto) when set; whatsapp: uses the number above.
   social: [
@@ -1797,6 +1797,7 @@ window.addEventListener('load', () => { idbLoad().then(rec => { if (!rec || !rec
 
 addFooter('profile', true); updateFooterStatus();   // the Profile page has its own footer in this document (shown only while Profile is open, see css/11-profile.css)
 show(location.hash.slice(1));
+document.documentElement.classList.remove('boot');   // the right page is chosen: let it show (see the top of slip-desk.html)
 
 // ── Tab switcher: slide the active pill like a drop of water (stretches, then settles) ──
 (function () {
