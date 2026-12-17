@@ -50,6 +50,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v14.3**: Print page shared helpers and the Examiner file template moved out of `pages/print.js` into `js/print/`; no change in behaviour (`pages/print.js`, `js/print/*.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.2**: Print page refresh skeletons moved out of `pages/print.js` into `js/print-skeletons.js`; no visual change (`pages/print.js`, `js/print-skeletons.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.1**: Print page styles moved out of `pages/print.js` into `css/13-print-page.css`; no visual change (`pages/print.js`, `css/13-print-page.css`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.0**: the app is renamed from Slip Desk to **Operations Support**; file names, saved logins and saved data are unchanged (`slip-desk.html`, `js/app.js`, `js/profile.js`, `pages/print.js`, `pages/analysis.js`, `pages/legal.js`, `AGENTS.md`, `README.md`)
