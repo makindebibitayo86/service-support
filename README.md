@@ -50,6 +50,8 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v15.2**: All Zones summary, Records toolbar: "Download Excel" is now "Excel", "Preview lists" is now "Preview", and the buttons are the same size (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
+- **v15.1**: All Zones summary: the four top buttons (Scoresheet, Legal, Summary, Print) are now the same size, and so is their loading skeleton (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v15.0**: Examiner file: one continuous carousel roll with no skipped middle; it starts fast and brakes hard into the target row (strong ease-out, 0.24 s up to 1.1 s by distance, no bounce). Candidate search, Back to top and the up/down keys between score boxes all use it; arrow keys only glide when the next row leaves the middle of the screen; touching the wheel, screen or scrollbar stops a glide (`js/print/examiner-template.js`, `pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.9**: All Zones summary: "Score sheet" button renamed "Scoresheet"; the four top buttons (Scoresheet, Legal, Summary, Print) each get their own colour: green, gold, purple, blue (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.8**: All Zones summary: Score sheet button moved from the Records toolbar to the top row, left of Legal, and can be used without clicking a number first; "Return sheet summary" is now "Summary" and "Print figures" is now "Print" (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
