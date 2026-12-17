@@ -50,6 +50,8 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v14.8**: All Zones summary: Score sheet button moved from the Records toolbar to the top row, left of Legal, and can be used without clicking a number first; "Return sheet summary" is now "Summary" and "Print figures" is now "Print" (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
+- **v14.7**: Examiner file: picking a candidate and Back to top now use one quick carousel scroll (under 0.5 s, skips the middle of long trips, small bounce on landing); the header row trim pauses while gliding; layout unchanged (`js/print/examiner-template.js`, `pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.6**: Examiner file: the Back to top glide now moves like a car (quick pull-away, then smooth braking over the last two screens; up to 1.7 s for a long list) instead of an even ease; only the glide changed (`js/print/examiner-template.js`, `pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.5**: Examiner file: new round Back to top button (bottom-right). It appears as soon as the info areas at the top (header, How to use, info boxes, Download Excel card) have scrolled out of view, on every screen size, and rises to stay just above the footer; no other change in the file (`js/print/examiner-template.js`, `pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.4**: overall return sheet moved into its own file, `js/print/screen-overall-return.js`; no change in behaviour (`pages/print.js`, `js/print/screen-overall-return.js`, `js/print/return-sheets.js`, `js/app.js`, `slip-desk.html`, `README.md`)
