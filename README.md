@@ -1,4 +1,4 @@
-# Slip Desk
+# Operations Support
 
 A browser-based desk tool for the **Oyo State 2026 Compulsory Examination**. Staff sign in, load the candidate register from an Excel file, look up a candidate, check payment status, and print the Registration Slip or Exam Slip.
 
@@ -50,6 +50,8 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v14.0**: the app is renamed from Slip Desk to **Operations Support**; file names, saved logins and saved data are unchanged (`slip-desk.html`, `js/app.js`, `js/profile.js`, `pages/print.js`, `pages/analysis.js`, `pages/legal.js`, `AGENTS.md`, `README.md`)
+- **v13.1**: Overall return sheet: removed the unused "Clear typed figures" button and hatched-cells switch (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v13.0**: refreshing no longer flashes another page first: the Report stays hidden under the overall return sheet, and Registration stays hidden until the right page is open (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v12.9**: Overall return sheet: loading skeleton after a refresh that matches the sidebar and sheet position for position; sidebar table now has fixed column widths (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v12.8**: Letter of Undertaking skeleton now matches the loaded page position for position: a bar for every line of text, nine subject buttons, table and signature boxes (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
