@@ -50,6 +50,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v15.0**: Examiner file: one continuous carousel roll with no skipped middle; it starts fast and brakes hard into the target row (strong ease-out, 0.24 s up to 1.1 s by distance, no bounce). Candidate search, Back to top and the up/down keys between score boxes all use it; arrow keys only glide when the next row leaves the middle of the screen; touching the wheel, screen or scrollbar stops a glide (`js/print/examiner-template.js`, `pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.9**: All Zones summary: "Score sheet" button renamed "Scoresheet"; the four top buttons (Scoresheet, Legal, Summary, Print) each get their own colour: green, gold, purple, blue (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.8**: All Zones summary: Score sheet button moved from the Records toolbar to the top row, left of Legal, and can be used without clicking a number first; "Return sheet summary" is now "Summary" and "Print figures" is now "Print" (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.7**: Examiner file: picking a candidate and Back to top now use one quick carousel scroll (under 0.5 s, skips the middle of long trips, small bounce on landing); the header row trim pauses while gliding; layout unchanged (`js/print/examiner-template.js`, `pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
