@@ -51,6 +51,8 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v16.8**: dropdowns: no divider line against the highlighted row (`css/04-tab-drop.css`, `css/11-profile.css`, `js/app.js`, `slip-desk.html`, `README.md`)
+- **v16.7**: account menu: the same thin line between rows, clear of the icons (`css/11-profile.css`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v16.6**: Documents and Analytics dropdowns: a thin line between links, clear of the icons (`css/04-tab-drop.css`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v16.5**: footer: the large title beside the crest is now in capitals on every page (`js/app.js`, `slip-desk.html`, `README.md`)
 - **v16.4**: footer: the app name in the bottom line is now in capitals (`js/app.js`, `slip-desk.html`, `README.md`)

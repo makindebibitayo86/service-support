@@ -14,6 +14,10 @@ body.on-profile main iframe{display:none!important}
 .acctmenu .am-item:hover,.acctmenu .am-item:focus-visible{background:rgba(109,31,46,.08);outline:none}
 .acctmenu .am-item:focus-visible{box-shadow:inset 0 0 0 2px #c4962a}
 .acctmenu .am-item.out:hover,.acctmenu .am-item.out:focus-visible{background:rgba(192,57,43,.09)}
+/* thin line between rows, starting at the text so it stays clear of the icons */
+.acctmenu .am-item{position:relative}
+.acctmenu .am-item + .am-item::before{content:"";position:absolute;left:54px;right:10px;top:-1px;height:1px;background:#ead9dd;pointer-events:none}
+.acctmenu .am-item:is(.cur,:hover,:focus-visible)::before,.acctmenu .am-item:is(.cur,:hover,:focus-visible) + .am-item::before{display:none}
 .acctmenu .am-ic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;color:#fff;background:linear-gradient(145deg,#8b2d40,#6d1f2e)}
 .acctmenu .out .am-ic{background:linear-gradient(145deg,#d9503f,#b83227)}
 .acctmenu .am-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}

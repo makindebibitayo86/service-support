@@ -36,5 +36,7 @@
 #docPop button.on .doc-ico,#anPop button.on .doc-ico{background:#6d1f2e;stroke:#fff}
 /* thin line between links, starting at the text so it stays clear of the icons */
 #docPop .an-menu button,#anPop .an-menu button{position:relative}
-#docPop .an-menu button:not(:last-of-type)::after,#anPop .an-menu button:not(:last-of-type)::after{content:"";position:absolute;left:60px;right:12px;bottom:-2px;height:1px;background:#ead9dd;pointer-events:none}
+#docPop .an-menu button + button::before,#anPop .an-menu button + button::before{content:"";position:absolute;left:60px;right:12px;top:-2px;height:1px;background:#ead9dd;pointer-events:none}
+/* no line against a highlighted link (the open page, hover or keyboard focus) */
+#docPop .an-menu button:is(.on,:hover,:focus-visible)::before,#docPop .an-menu button:is(.on,:hover,:focus-visible) + button::before,#anPop .an-menu button:is(.on,:hover,:focus-visible)::before,#anPop .an-menu button:is(.on,:hover,:focus-visible) + button::before{display:none}
 @media(max-width:860px){.anpop{left:12px!important;transform:none}}
