@@ -119,7 +119,7 @@
   const busy = () => {
     const a = document.activeElement;
     // a dropdown is open (Analytics, Activity log, register breakdown, account menu), the desk is locked, or the bar has keyboard focus
-    return ['anBtn', 'logBtn', 'loadBtn', 'signOutBtn'].some(id => { const e = document.getElementById(id); return e && e.getAttribute('aria-expanded') === 'true'; })
+    return ['docBtn', 'anBtn', 'logBtn', 'loadBtn', 'signOutBtn'].some(id => { const e = document.getElementById(id); return e && e.getAttribute('aria-expanded') === 'true'; })
       || gateOn() || (a && tabs.contains(a) && a.matches(':focus-visible'));
   };
   function collapse() {

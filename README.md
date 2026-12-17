@@ -9,6 +9,7 @@ No server, build step, or install is needed. Everything runs in the browser.
 - **Account menu and Profile page**: the sign-in pill in the navbar opens a menu (Profile / Sign out). On the Profile page each officer can edit their own name, job title, phone, email and photo with a live preview, change their password, and export or import their profile for another computer. Everything is kept on that computer only
 - **Staff sign-in** with per-user accounts, forced password change on first use, lockout after repeated wrong attempts, and auto-lock after 5 minutes idle
 - **Load register** from an Excel file (browse or drag and drop, with progress and replace confirmation)
+- **Documents menu** in the navbar: Registration Slip, Exam Slip and Results
 - **Candidate search** by name, payment reference, exam number, or phone number
 - **Registration Slip**, **Exam Slip** and **Result Slip** (the Exam Slip stays locked until payment is confirmed). One click on **Print Slip (PDF)** saves the slip as an A4 PDF named like `Exam Slip - Candidate Name.pdf` (Ctrl+P still opens the browser print window)
 - **Analytics menu** with four pages: **Report** (confirmed and unconfirmed by zone or centre), **Analysis** (payment status, duplicates and records), **Revenue** (expected, collected and owed), **Records** (candidate records and attendance lists by zone and exam centre) (an **Others** page is in the code but turned off)
@@ -50,6 +51,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v15.9**: navbar: Registration Slip, Exam Slip and Results are now one **Documents** dropdown (`slip-desk.html`, `js/app.js`, `js/nav-notch.js`, `js/sync.js`, `js/profile.js`, `README.md`)
 - **v15.8**: loading skeletons everywhere: one clearer shimmer (darker base, bright sweep) that keeps moving even when the computer's "reduce motion" setting is on; the Registration, Exam and Results slips now show shimmer bars in their empty fields (names, numbers, scores, payment details) instead of plain dashes; table-row skeleton bars on the preview, score sheet and zonal return skeletons now shimmer too (`css/13-print-page.css`, `js/print/screen-overall-return.js`, `pages/registration.js`, `pages/exam.js`, `pages/results.js`, `pages/analysis.js`, `pages/attendance.js`, `pages/school.js`, `pages/undertaking.js`, `pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v15.7**: Records tab loading skeleton: removed the extra Records table that the loaded page never shows (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v15.6**: All Zones Summary Records table, before anything is picked: 10 blank rows instead of 25, no Rows/Prev/Next bar, "No." column heading, like the Report table (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)

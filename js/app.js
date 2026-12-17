@@ -41,7 +41,7 @@ function show(page) {
   if (page === 'undertaking') { try { frames.undertaking.contentWindow.renderUndertaking(); frames.undertaking.contentWindow.scrollTo(0, 0); } catch (e) {} }   // the Letter of Undertaking page lists the subjects, with their declared totals, each time it opens
   if (page === 'school') { if (window.closeRecPop) window.closeRecPop(); try { frames.school.contentWindow.renderSchool(); frames.school.contentWindow.scrollTo(0, 0); } catch (e) {} }   // the school page reads the school picked on Attendances each time it opens
   if (page === 'analysis') { if (window.closeRecPop) window.closeRecPop(); try { frames.analysis.contentWindow.renderAnalysis(); } catch (e) {} }   // the Analysis page replaces the breakdown dropdown
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.page === ((page === 'print' || page === 'attendance' || page === 'school' || page === 'undertaking') ? 'analysis' : page)));   // the Print page belongs to Analysis, so that tab stays lit
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.page === ((page === 'exam' || page === 'results') ? 'registration' : (page === 'print' || page === 'attendance' || page === 'school' || page === 'undertaking') ? 'analysis' : page)));   // Exam Slip and Results sit under Documents   // the Print page belongs to Analysis, so that tab stays lit
   const hn = (page === 'print' && SD_SUB) ? SD_SUB : page;
   if (location.hash !== '#' + hn) history.replaceState(null, '', '#' + hn);
   document.getElementById('logBtn').classList.toggle('on', page === 'log');
@@ -95,7 +95,7 @@ function clearBoth() {
   window.SD_CURRENT = null;
   Object.keys(frames).forEach(k => { try { frames[k].contentWindow.clearAll(); } catch (e) {} });
 }
-document.querySelectorAll('.tab:not(#logBtn):not(#anBtn)').forEach(t => t.addEventListener('click', () => show(t.dataset.page)));
+document.querySelectorAll('.tab:not(#logBtn):not(#anBtn):not(#docBtn)').forEach(t => t.addEventListener('click', () => show(t.dataset.page)));
 window.sdRoute = h => { SD_SUB = h; if (CURPAGE !== 'print') return; const want = h || 'print'; if (location.hash !== '#' + want) history.pushState(null, '', '#' + want); };   // the Score Sheet tells the address when it opens or closes
 window.sdAllZonesReturn = () => {   // the Return sheet summary button on the All Zones summary page: opens the overall return sheet on the Print page
   history.pushState(null, '', '#returnsheet');
@@ -608,7 +608,7 @@ const FOOTER_CONFIG = {
   hours:    '',                     // e.g. 'Mon – Fri, 8:00am – 4:00pm'
   address:  '',                     // e.g. 'Secretariat, Ibadan, Oyo State'
   year:     2026,
-  version:  'v15.8',
+  version:  'v15.9',
   // Social icons under the about text. Paste each full profile link into url; leave url '' to fall back to the site's home page, delete a line to remove the icon.
   // email: uses the email above (mailto) when set; whatsapp: uses the number above.
   social: [
@@ -1735,6 +1735,39 @@ window.sdAnalysis = {
     const items = [...pop.querySelectorAll('[data-an]')], i = items.indexOf(document.activeElement);
     e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
   });
+  window.addEventListener('resize', close);
+  document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target)) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { close(); btn.focus(); } });
+  Object.keys(frames).forEach(k => frames[k].addEventListener('load', () => { try { frames[k].contentDocument.addEventListener('click', close); } catch (e) {} }));
+})();
+
+// ── Documents tab: dropdown for Registration Slip, Exam Slip and Results ──
+(function () {
+  const btn = document.getElementById('docBtn'), pop = document.getElementById('docPop');
+  const items = [...pop.querySelectorAll('[data-doc]')];
+  const close = () => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (!pop.hidden) { close(); return; }
+    ['closeAnPop', 'closeLogPop', 'closeRecPop', 'closeUpPop'].forEach(n => window[n] && window[n]());   // only one navbar dropdown open at a time
+    items.forEach(b => b.classList.toggle('on', frames[b.dataset.doc].classList.contains('active')));
+    pop.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    const z = window.sdZoom(), nav = document.querySelector('nav').getBoundingClientRect(), bar = document.querySelector('.tabs').getBoundingClientRect(), b = btn.getBoundingClientRect();
+    const half = pop.offsetWidth * z / 2;
+    const cx = Math.max(half + 12, Math.min(b.left + b.width / 2, window.innerWidth - half - 12));
+    pop.style.left = ((cx - nav.left) / z) + 'px';
+    pop.style.top = ((bar.bottom - nav.top) / z + 12) + 'px';
+    const pr = pop.getBoundingClientRect();
+    pop.style.setProperty('--ax', Math.max(24, Math.min(pr.width - 24, b.left + b.width / 2 - pr.left)) / z + 'px');
+    (pop.querySelector('.on') || items[0]).focus();
+  });
+  pop.addEventListener('click', e => { const b = e.target.closest('[data-doc]'); if (!b) return; close(); show(b.dataset.doc); });
+  pop.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    items[(items.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+  });
+  ['anBtn', 'logBtn', 'loadBtn'].forEach(id => document.getElementById(id).addEventListener('click', close));
   window.addEventListener('resize', close);
   document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target)) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { close(); btn.focus(); } });

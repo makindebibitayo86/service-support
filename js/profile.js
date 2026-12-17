@@ -299,7 +299,7 @@
   /* leaving through a tab: ask first if there are unsaved edits. Analytics and Activity log only open a dropdown, so the page underneath comes back. */
   tabs.addEventListener('click', function (e) {
     if (page.hidden) return; var t = e.target.closest('.tab'); if (!t) return;
-    var keep = t.id === 'logBtn' || t.id === 'anBtn';
+    var keep = t.id === 'logBtn' || t.id === 'anBtn' || t.id === 'docBtn';
     if (!dirty()) { close(keep); return; }
     e.stopPropagation(); e.preventDefault(); guard(function () { close(keep); t.click(); });
   }, true);
