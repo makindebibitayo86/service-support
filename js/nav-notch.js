@@ -1,7 +1,7 @@
 /* NAV NOTCH. When the mouse is still, the tab bar folds into a notch that cycles the exam countdown, the time and the exam-day weather.
    Moving the pointer near the bar (or pressing Tab) brings the tabs back. Styles: css/09-nav-notch.css. Loaded last, after app.js and gate.js. */
 (function () {
-  const IDLE_MS = 3000, NEAR_PX = 90, LEAVE_MS = 900, SLIDE_MS = 5000, TZ = 'Africa/Lagos';
+  const IDLE_MS = 5000, NEAR_PX = 90, LEAVE_MS = 900, SLIDE_MS = 5000, TZ = 'Africa/Lagos';
   const EX1 = '2026-11-27', EX2 = '2026-11-28';
   const tabs = document.querySelector('.tabs');
   const sheen = document.createElement('div'); sheen.className = 'nt-sheen'; sheen.setAttribute('aria-hidden', 'true'); tabs.appendChild(sheen);
