@@ -50,6 +50,8 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v14.2**: Print page refresh skeletons moved out of `pages/print.js` into `js/print-skeletons.js`; no visual change (`pages/print.js`, `js/print-skeletons.js`, `js/app.js`, `slip-desk.html`, `README.md`)
+- **v14.1**: Print page styles moved out of `pages/print.js` into `css/13-print-page.css`; no visual change (`pages/print.js`, `css/13-print-page.css`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.0**: the app is renamed from Slip Desk to **Operations Support**; file names, saved logins and saved data are unchanged (`slip-desk.html`, `js/app.js`, `js/profile.js`, `pages/print.js`, `pages/analysis.js`, `pages/legal.js`, `AGENTS.md`, `README.md`)
 - **v13.1**: Overall return sheet: removed the unused "Clear typed figures" button and hatched-cells switch (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v13.0**: refreshing no longer flashes another page first: the Report stays hidden under the overall return sheet, and Registration stays hidden until the right page is open (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
