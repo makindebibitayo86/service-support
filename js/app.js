@@ -319,7 +319,7 @@ window.sdSlipPdf = async function (o) {
       try { pdf = await _slipBuildPdf(o, picMap, hide, level); dropped = hide; lastErr = null; break; } catch (e) { lastErr = e; console.warn('Slip PDF attempt failed (level ' + level + '):', e); }
     }
     if (!pdf) throw lastErr || new Error('unknown error');
-    pdf.setProperties({ title: file.replace(/\.pdf$/, ''), subject: o.kind, creator: 'Operations Support' });
+    pdf.setProperties({ title: file.replace(/\.pdf$/, ''), subject: o.kind, creator: 'Service Support' });
     pdf.save(file);
     logPrint({ name: o.logName || o.name, file: file });
     const lost = dropped ? Array.from(new Set(missed)) : [];
@@ -608,7 +608,7 @@ const FOOTER_CONFIG = {
   hours:    '',                     // e.g. 'Mon – Fri, 8:00am – 4:00pm'
   address:  '',                     // e.g. 'Secretariat, Ibadan, Oyo State'
   year:     2026,
-  version:  'v16.1',
+  version:  'v16.3',
   // Social icons under the about text. Paste each full profile link into url; leave url '' to fall back to the site's home page, delete a line to remove the icon.
   // email: uses the email above (mailto) when set; whatsapp: uses the number above.
   social: [
@@ -804,7 +804,7 @@ function footerHTML(crest) {
 <div class="ft-main">
   <div>
     <div class="brandrow"><span class="crest"><img src="${crest}" alt="Oyo State crest"></span>
-      <div class="brand"><b class="stack"><span>Operations</span><span>Support</span></b><i class="sep" aria-hidden="true"></i><span class="tag"><span>Oyo State</span><span>2026 Compulsory Exam</span></span></div></div>
+      <div class="brand"><b class="stack"><span>Service</span><span>Support</span></b><i class="sep" aria-hidden="true"></i><span class="tag"><span>Oyo State</span><span>2026 Compulsory Exam</span></span></div></div>
     <p>${c.about}</p>
     ${social ? '<ul class="social" aria-label="Social links">' + social + '</ul>' : ''}
   </div>
@@ -867,7 +867,7 @@ function footerHTML(crest) {
 <div class="ft-legal">
 <div class="ft-bar">
   <span>© ${c.year} ${c.org}.</span>
-  <span class="ft-ver">Operations Support · IT support tool · ${c.version}</span>
+  <span class="ft-ver">Service Support · IT support tool · ${c.version}</span>
   <span class="ft-top"><button class="lnk" data-top="1"><span class="arw arw-u" aria-hidden="true">↑</span> Back to top</button></span>
 </div></div>`;
 }

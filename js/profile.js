@@ -200,7 +200,7 @@
         if (!o || o.app !== 'slipdesk' || !user || o.id !== user.id) throw 0;
         var q = P.save(user, o.profile); if (!q) throw 0;
         saved = q; draft = copy(q); fillFields(); render(); toast('Profile imported');
-      } catch (e) { toast('That isn’t a Operations Support profile file for this account.', true); }
+      } catch (e) { toast('That isn’t a Service Support profile file for this account.', true); }
     };
     r.readAsText(f);
   });

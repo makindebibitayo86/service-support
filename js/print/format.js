@@ -94,7 +94,7 @@
       (line ? '<div style="margin:0 0 8px;font-size:11.5px">' + line + '</div>' : '');
   }
   function footHtml(extra) {   // the printed-by line goes in the page's bottom margin (@page margin box), so it repeats on every sheet without adding a blank page
-    var w = who(), t = 'Printed ' + when() + (w ? ' by ' + w : '') + ' \u00b7 Operations Support \u00b7 ' + (extra || 'contains personal data: handle under the privacy rules');
+    var w = who(), t = 'Printed ' + when() + (w ? ' by ' + w : '') + ' \u00b7 Service Support \u00b7 ' + (extra || 'contains personal data: handle under the privacy rules');
     t = t.replace(/["\\]/g, '\\$&').replace(/[\r\n]+/g, ' ');
     return '<style>@page{@bottom-center{content:"' + t + '";font:8.5px Arial,Helvetica,sans-serif;color:#666}}</style>';
   }

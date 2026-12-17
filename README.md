@@ -1,4 +1,4 @@
-# Operations Support
+# Service Support
 
 A browser-based desk tool for the **Oyo State 2026 Compulsory Examination**. Staff sign in, load the candidate register from an Excel file, look up a candidate, check payment status, and print the Registration Slip or Exam Slip.
 
@@ -51,6 +51,8 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v16.3**: the app name shows in capitals in the navbar and on the sign-in screen (`css/01-base.css`, `slip-desk.html`, `js/app.js`, `README.md`)
+- **v16.2**: the app is renamed from Operations Support to **Service Support**, including download file names; saved logins and saved data are unchanged (`slip-desk.html`, `js/app.js`, `js/profile.js`, `js/print/examiner-template.js`, `js/print/format.js`, `pages/print.js`, `pages/analysis.js`, `pages/legal.js`, `AGENTS.md`, `README.md`)
 - **v16.1**: Analytics dropdown: a unique icon on each link (`slip-desk.html`, `css/04-tab-drop.css`, `js/app.js`, `README.md`)
 - **v16.0**: Documents dropdown: an icon on each link; dropdown menus no longer show a gold side bar on the open page (`slip-desk.html`, `css/04-tab-drop.css`, `js/app.js`, `README.md`)
 - **v15.9**: navbar: Registration Slip, Exam Slip and Results are now one **Documents** dropdown (`slip-desk.html`, `js/app.js`, `js/nav-notch.js`, `js/sync.js`, `js/profile.js`, `README.md`)

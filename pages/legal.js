@@ -1,7 +1,7 @@
 // Legal page: Disclaimer | Privacy & Data Protection | Terms of Use, each with its own scroll-spy contents list.
 // Stored as one HTML string and loaded into the f-legal iframe by slip-desk.html (same pattern as the other pages).
 // To change the wording, edit the text between the <section class="lgl-sec"> tags below.
-// Reviewed against the code of Operations Support v12.1 (16 Dec 2026). When the app starts storing, sending or exporting data differently, update Privacy sections 2 and 3.
+// Reviewed against the code of Service Support v12.1 (16 Dec 2026). When the app starts storing, sending or exporting data differently, update Privacy sections 2 and 3.
 (window.SD_PAGES = window.SD_PAGES || {}).legal = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,7 +20,7 @@
   <div class="lg-head">
     <div>
       <h1 class="lgl-tabs" role="tablist" aria-label="Legal notices"><button type="button" role="tab" class="lgl-tab on" id="tab-disclaimer" data-tab="disclaimer" aria-controls="panel-disclaimer" aria-selected="true" tabindex="0">Disclaimer</button><span class="lgl-tab-sep" aria-hidden="true"></span><button type="button" role="tab" class="lgl-tab" id="tab-privacy" data-tab="privacy" aria-controls="panel-privacy" aria-selected="false" tabindex="-1">Privacy &amp; Data Protection</button><span class="lgl-tab-sep" aria-hidden="true"></span><button type="button" role="tab" class="lgl-tab" id="tab-terms" data-tab="terms" aria-controls="panel-terms" aria-selected="false" tabindex="-1">Terms of Use</button></h1>
-      <p id="lglSub">What Operations Support is for, where its information comes from, and the limits of what it can promise.</p>
+      <p id="lglSub">What Service Support is for, where its information comes from, and the limits of what it can promise.</p>
     </div>
     <div class="lg-actions">
       <button type="button" class="lg-btn ghost" id="lglBack"><span class="arw arw-l" aria-hidden="true">&larr;</span> Back to slips</button>
@@ -31,8 +31,8 @@
 <div class="lgl-toc" role="navigation" aria-label="On this page: Disclaimer"><div class="lgl-toc-h">On this page</div><div class="lgl-prog" aria-hidden="true"><i></i></div><ol class="lgl-toc-list"><li><a href="#disc-1" data-sec="disc-1"><span class="n">1</span><span class="t">Restricted, internal tool</span></a></li><li><a href="#disc-2" data-sec="disc-2"><span class="n">2</span><span class="t">Where the information comes from</span></a></li><li><a href="#disc-3" data-sec="disc-3"><span class="n">3</span><span class="t">What a slip is, and is not</span></a></li><li><a href="#disc-4" data-sec="disc-4"><span class="n">4</span><span class="t">Reports, records, sheets and letters</span></a></li><li><a href="#disc-5" data-sec="disc-5"><span class="n">5</span><span class="t">Limits of responsibility</span></a></li></ol></div>
 <article class="lgl-card">
 <section class="lgl-sec" id="disc-1" aria-labelledby="disc-1-h"><h2 id="disc-1-h"><span class="num" aria-hidden="true">1</span>Restricted, internal tool</h2>
-<p>Operations Support is an <strong>internal administrative tool</strong> for authorised ICT and examination-administration staff of the Oyo State Civil / Public Service. It is not a public service and is not intended for use by candidates or any other person. Access is limited to officers assigned to this work, for the sole purpose of checking registration and payment status, printing candidates’ slips, preparing the analysis, records, score sheets and return sheets the examination needs, and documenting the handover of examination scripts.</p>
-<p>Operations Support may be opened from a web address hosted on Vercel or from files held at a station. Either way, the register file is loaded from the officer’s own device and the desk has no central database. The register file loaded at a station, not Operations Support, remains the authority’s record.</p>
+<p>Service Support is an <strong>internal administrative tool</strong> for authorised ICT and examination-administration staff of the Oyo State Civil / Public Service. It is not a public service and is not intended for use by candidates or any other person. Access is limited to officers assigned to this work, for the sole purpose of checking registration and payment status, printing candidates’ slips, preparing the analysis, records, score sheets and return sheets the examination needs, and documenting the handover of examination scripts.</p>
+<p>Service Support may be opened from a web address hosted on Vercel or from files held at a station. Either way, the register file is loaded from the officer’s own device and the desk has no central database. The register file loaded at a station, not Service Support, remains the authority’s record.</p>
 </section>
 <section class="lgl-sec" id="disc-2" aria-labelledby="disc-2-h"><h2 id="disc-2-h"><span class="num" aria-hidden="true">2</span>Where the information comes from</h2>
 <ol>
@@ -55,7 +55,7 @@
 <p>The Oyo State Government and the officers who operate this tool accept no responsibility for loss or inconvenience caused by errors in the register, an out-of-date register file, incorrect data entry, delayed or unconfirmed payments, power or network interruption, the online services behind the QR code and passport photographs being unavailable, a browser that has cleared its stored data, or any use of the tool other than as described here. Nothing in this notice limits any duty or liability that the law does not allow to be limited, including duties under the <strong>Nigeria Data Protection Act 2023</strong>.</p>
 <p>Sign-in, the idle lock and the activity log run inside the browser at each station. They discourage misuse and leave a trail, but they are not a substitute for controlling who can reach the computer and its files.</p>
 </section>
-<p class="lgl-note">Statutory references on this page are given in summary for the guidance of ICT staff and are not a substitute for the text of the laws or for legal advice. Confirm section numbers against the current consolidated text where it matters. These notices were last reviewed on 16 December 2026 against Operations Support v12.1.</p>
+<p class="lgl-note">Statutory references on this page are given in summary for the guidance of ICT staff and are not a substitute for the text of the laws or for legal advice. Confirm section numbers against the current consolidated text where it matters. These notices were last reviewed on 16 December 2026 against Service Support v12.1.</p>
 </article>
 </div>
 </div>
@@ -80,7 +80,7 @@
 <p>Each computer holds its own register copy and its own log. There is no shared database behind the desk.</p>
 </section>
 <section class="lgl-sec" id="priv-3" aria-labelledby="priv-3-h"><h2 id="priv-3-h"><span class="num" aria-hidden="true">3</span>Online services the desk uses</h2>
-<p>Operations Support works from files on the station, but some features call online services. These requests come from the station’s browser, so each service can see the station’s IP address.</p>
+<p>Service Support works from files on the station, but some features call online services. These requests come from the station’s browser, so each service can see the station’s IP address.</p>
 <ul>
 <li><span class="ref">QR code service</span> When a confirmed Exam Slip is shown, the slip’s <strong>Exam Number, Payment Reference and Full Name are sent to a third-party QR service</strong> (api.qrserver.com), which returns the QR code image.</li>
 <li><span class="ref">Google images</span> Passport photographs are fetched from Google (lh3.googleusercontent.com) using the photograph link held in the register, which points to a Google Drive file. The logo on the printed slip is fetched the same way. Google can see which image was requested.</li>
@@ -110,7 +110,7 @@
 <li>Search only for candidates you have an official reason to look up. Do not browse the register. Every search is recorded under your name.</li>
 <li>Do not photograph, screenshot, copy, forward or share candidate details or slips through WhatsApp, personal e-mail, social media or personal storage, and do not paste them into any other website or online tool. The one exception is the Examiner file below.</li>
 <li>The Examiner file may be sent by WhatsApp only by the ICT department, and only to the examiner assigned to that sheet. Never send it to a group. Check the recipient before sending. The examiner must not forward it and must delete it when marking is complete.</li>
-<li>Keep the register file only on authorised devices. Delete downloaded copies when the work is complete. Do not leave a register file in the Operations Support folder: a file named <strong>trial.xlsx</strong> beside slip-desk.html loads by itself when the desk opens, and register files must never be added to the project’s GitHub repository.</li>
+<li>Keep the register file only on authorised devices. Delete downloaded copies when the work is complete. Do not leave a register file in the Service Support folder: a file named <strong>trial.xlsx</strong> beside slip-desk.html loads by itself when the desk opens, and register files must never be added to the project’s GitHub repository.</li>
 <li>Sign out at the end of your shift and whenever a computer is shared. Closing the window or letting the desk lock does not remove the register copy; signing out or using Disconnect does.</li>
 <li>Print only to a printer you control, collect printouts immediately, and give a slip only to the candidate or to a person the authority has approved. Check that a confirmed Exam Slip shows the photograph and the QR code before you hand it over.</li>
 <li>Your sign-ins, sign-outs, searches, prints and downloads are logged under your name. The log lists candidate names and references, so it is personal data. Lists and files you download from the Activity log, Report, Records, score sheet or return sheet pages also contain personal data: download them only as instructed, keep them on authorised devices, delete them when the work is complete, and never share or edit them.</li>
@@ -122,7 +122,7 @@
 <p>Candidate records are retained only as long as the examination process and the authority’s records policy require. A register copy at a station is removed at sign-out or Disconnect. The activity log is cleared only by an administrator, and only as the authority directs.</p>
 <p>Requests from candidates to see, correct or object to the use of their data must go to the Data Protection Officer. Officers at the desk must not handle them informally and must not confirm or discuss one person’s details with another.</p>
 </section>
-<p class="lgl-note">This notice describes what Operations Support does with personal data and the rules that apply to the officers using it. It is not legal advice. These notices were last reviewed on 16 December 2026 against Operations Support v12.1.</p>
+<p class="lgl-note">This notice describes what Service Support does with personal data and the rules that apply to the officers using it. It is not legal advice. These notices were last reviewed on 16 December 2026 against Service Support v12.1.</p>
 </article>
 </div>
 </div>
@@ -131,7 +131,7 @@
 <div class="lgl-toc" role="navigation" aria-label="On this page: Terms of Use"><div class="lgl-toc-h">On this page</div><div class="lgl-prog" aria-hidden="true"><i></i></div><ol class="lgl-toc-list"><li><a href="#terms-1" data-sec="terms-1"><span class="n">1</span><span class="t">Who may use this desk</span></a></li><li><a href="#terms-2" data-sec="terms-2"><span class="n">2</span><span class="t">Accounts and passwords</span></a></li><li><a href="#terms-3" data-sec="terms-3"><span class="n">3</span><span class="t">Permitted use</span></a></li><li><a href="#terms-4" data-sec="terms-4"><span class="n">4</span><span class="t">Not permitted</span></a></li><li><a href="#terms-5" data-sec="terms-5"><span class="n">5</span><span class="t">Legal consequences</span></a></li><li><a href="#terms-6" data-sec="terms-6"><span class="n">6</span><span class="t">General</span></a></li></ol></div>
 <article class="lgl-card">
 <section class="lgl-sec" id="terms-1" aria-labelledby="terms-1-h"><h2 id="terms-1-h"><span class="num" aria-hidden="true">1</span>Who may use this desk</h2>
-<p>Only officers authorised by the authority may open or use Operations Support. Access must not be shared, lent or left open for others. By using the desk you confirm that you are authorised, that you have read these terms and the Privacy &amp; data protection notice, and that you will follow them. Your activity on this desk is recorded: sign-ins and sign-outs, failed sign-ins, automatic locks, register loads, searches (date and time, what was typed, the candidate record it matched and the result), prints and downloads. The authority may review that log.</p>
+<p>Only officers authorised by the authority may open or use Service Support. Access must not be shared, lent or left open for others. By using the desk you confirm that you are authorised, that you have read these terms and the Privacy &amp; data protection notice, and that you will follow them. Your activity on this desk is recorded: sign-ins and sign-outs, failed sign-ins, automatic locks, register loads, searches (date and time, what was typed, the candidate record it matched and the result), prints and downloads. The authority may review that log.</p>
 </section>
 <section class="lgl-sec" id="terms-2" aria-labelledby="terms-2-h"><h2 id="terms-2-h"><span class="num" aria-hidden="true">2</span>Accounts and passwords</h2>
 <ol>
@@ -167,9 +167,9 @@
 </ul>
 </section>
 <section class="lgl-sec" id="terms-6" aria-labelledby="terms-6-h"><h2 id="terms-6-h"><span class="num" aria-hidden="true">6</span>General</h2>
-<p>These terms are governed by the laws of the Federal Republic of Nigeria and of Oyo State. The authority may update them at any time, and the version shown on this desk is the one that applies. Operations Support is updated from time to time; the version number in the footer shows which release you are using. If any part of these terms is found unenforceable, the rest remains in force.</p>
+<p>These terms are governed by the laws of the Federal Republic of Nigeria and of Oyo State. The authority may update them at any time, and the version shown on this desk is the one that applies. Service Support is updated from time to time; the version number in the footer shows which release you are using. If any part of these terms is found unenforceable, the rest remains in force.</p>
 </section>
-<p class="lgl-note">The Cybercrimes (Prohibition, Prevention, etc.) Act 2015 was amended by the Cybercrimes (Prohibition, Prevention, etc.) (Amendment) Act 2024, signed on 28 February 2024. Section numbers above follow the 2015 Act and should be confirmed against the current consolidated text. These notices were last reviewed on 16 December 2026 against Operations Support v12.1.</p>
+<p class="lgl-note">The Cybercrimes (Prohibition, Prevention, etc.) Act 2015 was amended by the Cybercrimes (Prohibition, Prevention, etc.) (Amendment) Act 2024, signed on 28 February 2024. Section numbers above follow the 2015 Act and should be confirmed against the current consolidated text. These notices were last reviewed on 16 December 2026 against Service Support v12.1.</p>
 </article>
 </div>
 </div>
@@ -180,7 +180,7 @@
   var P = window.parent, page = document.getElementById('lglPage');
   var tabs = [].slice.call(document.querySelectorAll('.lgl-tab'));
   var sub = document.getElementById('lglSub');
-  var SUBS = {"disclaimer": "What Operations Support is for, where its information comes from, and the limits of what it can promise.", "privacy": "What this desk handles, where the data is kept, which online services it contacts, the law behind it, and the rules every officer follows.", "terms": "Who may use the desk, how accounts and passwords work, what it may be used for, and what follows if it is misused."};
+  var SUBS = {"disclaimer": "What Service Support is for, where its information comes from, and the limits of what it can promise.", "privacy": "What this desk handles, where the data is kept, which online services it contacts, the law behind it, and the rules every officer follows.", "terms": "Who may use the desk, how accounts and passwords work, what it may be used for, and what follows if it is misused."};
   var built = {}, cur = null, lockUntil = 0, ticking = false, endT;
 
   var mobile = function () { return window.matchMedia('(max-width:900px)').matches; };
