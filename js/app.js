@@ -608,7 +608,7 @@ const FOOTER_CONFIG = {
   hours:    '',                     // e.g. 'Mon – Fri, 8:00am – 4:00pm'
   address:  '',                     // e.g. 'Secretariat, Ibadan, Oyo State'
   year:     2026,
-  version:  'v16.3',
+  version:  'v16.6',
   // Social icons under the about text. Paste each full profile link into url; leave url '' to fall back to the site's home page, delete a line to remove the icon.
   // email: uses the email above (mailto) when set; whatsapp: uses the number above.
   social: [
@@ -643,7 +643,7 @@ const FOOTER_CSS = `
 #slipFooter .crest img{display:block;height:40px;width:auto}
 #slipFooter .brand{display:flex;flex-direction:row;align-items:center;gap:14px;line-height:1.15}
 #slipFooter .brand b{font-family:"Crimson Pro",Georgia,serif;font-size:22px;font-weight:700;letter-spacing:.01em;color:#fff;white-space:nowrap}
-#slipFooter .brand b.stack{display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:.95;letter-spacing:.02em}
+#slipFooter .brand b.stack{display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:.95;letter-spacing:.02em;text-transform:uppercase}
 #slipFooter .brand b.stack span{display:block}
 #slipFooter .brand .sep{width:2px;align-self:stretch;min-height:34px;background:#e2b84d;border-radius:1px;opacity:.85}
 #slipFooter .brand .tag{display:flex;flex-direction:column;gap:3px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#e2b84d;font-weight:600;white-space:nowrap}
@@ -867,7 +867,7 @@ function footerHTML(crest) {
 <div class="ft-legal">
 <div class="ft-bar">
   <span>© ${c.year} ${c.org}.</span>
-  <span class="ft-ver">Service Support · IT support tool · ${c.version}</span>
+  <span class="ft-ver">SERVICE SUPPORT · IT support tool · ${c.version}</span>
   <span class="ft-top"><button class="lnk" data-top="1"><span class="arw arw-u" aria-hidden="true">↑</span> Back to top</button></span>
 </div></div>`;
 }

@@ -51,6 +51,9 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v16.6**: Documents and Analytics dropdowns: a thin line between links, clear of the icons (`css/04-tab-drop.css`, `js/app.js`, `slip-desk.html`, `README.md`)
+- **v16.5**: footer: the large title beside the crest is now in capitals on every page (`js/app.js`, `slip-desk.html`, `README.md`)
+- **v16.4**: footer: the app name in the bottom line is now in capitals (`js/app.js`, `slip-desk.html`, `README.md`)
 - **v16.3**: the app name shows in capitals in the navbar and on the sign-in screen (`css/01-base.css`, `slip-desk.html`, `js/app.js`, `README.md`)
 - **v16.2**: the app is renamed from Operations Support to **Service Support**, including download file names; saved logins and saved data are unchanged (`slip-desk.html`, `js/app.js`, `js/profile.js`, `js/print/examiner-template.js`, `js/print/format.js`, `pages/print.js`, `pages/analysis.js`, `pages/legal.js`, `AGENTS.md`, `README.md`)
 - **v16.1**: Analytics dropdown: a unique icon on each link (`slip-desk.html`, `css/04-tab-drop.css`, `js/app.js`, `README.md`)
