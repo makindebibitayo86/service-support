@@ -48,7 +48,7 @@
 .sk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* every line of text is wrapped in .sx while loading, so each one gets its own bar exactly where the words will be */
 @media screen{
-#utPage.sk .sx,#utPage.sk .ut-o,#utPage.sk .ut-dl .lg-btn,#utPage.sk .utb-mda{color:transparent!important;border-color:transparent!important;box-shadow:none;background:linear-gradient(90deg,#f1e8ea 25%,#f9f4f5 50%,#f1e8ea 75%) 0 0/200% 100%!important;animation:utSk 1.4s linear infinite;user-select:none}
+#utPage.sk .sx,#utPage.sk .ut-o,#utPage.sk .ut-dl .lg-btn,#utPage.sk .utb-mda{color:transparent!important;border-color:transparent!important;box-shadow:none;background-color:#e9dde0!important;background-image:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 70%)!important;background-size:200% 100%;background-repeat:no-repeat;animation:utSk 1.4s linear infinite;user-select:none}
 #utPage.sk .sx{border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #utPage.sk .ut-o *,#utPage.sk .ut-dl .lg-btn *,#utPage.sk .utb-mda:empty::before{color:transparent!important}
 #utPage.sk .ut-o,#utPage.sk .ut-dl .lg-btn{pointer-events:none}
@@ -57,8 +57,8 @@
 #utPage.sk #utBody *{border-color:#eadfe2!important}
 #utPage.sk #utBody th{background:#f9f4f5!important}
 }
-@keyframes utSk{to{background-position:-200% 0}}
-@media(prefers-reduced-motion:reduce){#utPage.sk *{animation:none!important}}
+@keyframes utSk{0%{background-position:150% 0}100%{background-position:-50% 0}}
+
 /* the A4 sheet: 210 x 297 mm, the same heading as the return sheets */
 .pg{width:210mm;min-height:297mm;padding:12mm;display:flex;flex-direction:column;background:#fff;box-shadow:0 8px 24px -10px rgba(18,5,9,.55);color:#111;font-family:Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .ut-hd{display:flex;align-items:center;justify-content:center;gap:3.5mm}

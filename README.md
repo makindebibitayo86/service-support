@@ -50,6 +50,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v15.8**: loading skeletons everywhere: one clearer shimmer (darker base, bright sweep) that keeps moving even when the computer's "reduce motion" setting is on; the Registration, Exam and Results slips now show shimmer bars in their empty fields (names, numbers, scores, payment details) instead of plain dashes; table-row skeleton bars on the preview, score sheet and zonal return skeletons now shimmer too (`css/13-print-page.css`, `js/print/screen-overall-return.js`, `pages/registration.js`, `pages/exam.js`, `pages/results.js`, `pages/analysis.js`, `pages/attendance.js`, `pages/school.js`, `pages/undertaking.js`, `pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v15.7**: Records tab loading skeleton: removed the extra Records table that the loaded page never shows (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v15.6**: All Zones Summary Records table, before anything is picked: 10 blank rows instead of 25, no Rows/Prev/Next bar, "No." column heading, like the Report table (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v15.5**: All Zones Summary: top buttons reordered to Summary, Scoresheet, Legal, Print, on the page and its skeleton (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
