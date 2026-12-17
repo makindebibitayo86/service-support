@@ -50,6 +50,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v14.5**: Examiner file: new round Back to top button (bottom-right). It appears as soon as the info areas at the top (header, How to use, info boxes, Download Excel card) have scrolled out of view, on every screen size, and rises to stay just above the footer; no other change in the file (`js/print/examiner-template.js`, `pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.4**: overall return sheet moved into its own file, `js/print/screen-overall-return.js`; no change in behaviour (`pages/print.js`, `js/print/screen-overall-return.js`, `js/print/return-sheets.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.3**: Print page shared helpers and the Examiner file template moved out of `pages/print.js` into `js/print/`; no change in behaviour (`pages/print.js`, `js/print/*.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v14.2**: Print page refresh skeletons moved out of `pages/print.js` into `js/print-skeletons.js`; no visual change (`pages/print.js`, `js/print-skeletons.js`, `js/app.js`, `slip-desk.html`, `README.md`)
