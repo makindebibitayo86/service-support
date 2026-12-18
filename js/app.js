@@ -608,7 +608,7 @@ const FOOTER_CONFIG = {
   hours:    '',                     // e.g. 'Mon – Fri, 8:00am – 4:00pm'
   address:  '',                     // e.g. 'Secretariat, Ibadan, Oyo State'
   year:     2026,
-  version:  'v17.7',
+  version:  'v17.8',
   // Social icons under the about text. Paste each full profile link into url; leave url '' to fall back to the site's home page, delete a line to remove the icon.
   // email: uses the email above (mailto) when set; whatsapp: uses the number above.
   social: [
@@ -1666,7 +1666,7 @@ window.sdAnalysis = {
 const PV_CSS = '<style>*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}</style>';
 function sdMenuPreview(pop, attr, spec) {
   const box = pop.querySelector('.dd-prev'); if (!box) return;
-  const cap = box.querySelector('.dd-cap'), made = {}, sel = '[data-' + attr + ']';
+  const made = {}, sel = '[data-' + attr + ']';
   let cur = '', tm = 0;
   const wide = () => window.matchMedia('(min-width: 861px)').matches;
   function apply(f) {   // put the copy on the tab that is wanted now
@@ -1697,7 +1697,7 @@ function sdMenuPreview(pop, attr, spec) {
     Object.keys(made).forEach(p => made[p].classList.toggle('cur', p === s.page));
     const f = frameFor(s.page); if (!f) return;
     f.classList.add('cur'); f._want = s; apply(f);
-    cap.textContent = s.label;
+    f.setAttribute('title', 'Preview of ' + s.label);
   }
   pop.addEventListener('mouseover', e => { const b = e.target.closest(sel); if (!b) return; clearTimeout(tm); tm = setTimeout(() => showKey(b.getAttribute('data-' + attr)), 120); });
   pop.addEventListener('mouseleave', () => clearTimeout(tm));

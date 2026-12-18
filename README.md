@@ -51,6 +51,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v17.8**: navbar dropdown preview: removed the caption bar under the preview, so the whole panel shows the page (`slip-desk.html`, `css/04-tab-drop.css`, `js/app.js`, `README.md`)
 - **v17.7**: navbar dropdowns: the wider Documents and Analytics dropdown (menu plus preview) is centred under its button again, instead of the menu column being centred (`js/app.js`, `slip-desk.html`, `README.md`)
 - **v17.6**: navbar dropdowns: removed the repeated "Documents" and "Analytics" headers; hovering (or arrowing to) a link now shows a live, non-clickable preview of that page to the right of the menu, which makes the dropdown wider; hidden under 861px wide (`slip-desk.html`, `css/04-tab-drop.css`, `js/app.js`, `README.md`)
 - **v17.5**: All Zones summary, zone table: shows at most 11 exam centres (the most any zone has) instead of 15 per page, and its loading skeleton has 11 rows (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
