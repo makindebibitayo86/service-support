@@ -608,7 +608,7 @@ const FOOTER_CONFIG = {
   hours:    '',                     // e.g. 'Mon – Fri, 8:00am – 4:00pm'
   address:  '',                     // e.g. 'Secretariat, Ibadan, Oyo State'
   year:     2026,
-  version:  'v17.5',
+  version:  'v17.7',
   // Social icons under the about text. Paste each full profile link into url; leave url '' to fall back to the site's home page, delete a line to remove the icon.
   // email: uses the email above (mailto) when set; whatsapp: uses the number above.
   social: [
@@ -1658,11 +1658,64 @@ window.sdAnalysis = {
   Object.keys(frames).forEach(k => frames[k].addEventListener('load', () => { try { frames[k].contentDocument.addEventListener('click', close); } catch (e) {} }));
 })();
 
+// ── Hover preview in the Documents and Analytics dropdowns ──
+// Each link shows a small live copy of its page to the right of the menu, scaled down and not clickable. A copy is loaded the first
+// time its link is hovered or focused, then kept, so the next hover is instant. Pages that share a file (Report and Records both
+// live on Print; Analysis and Revenue on Analysis) share one copy and just switch tab. Under 861px wide the panel is hidden.
+// To change the preview size, edit .dd-prev in css/04-tab-drop.css (the 1280px-wide page is scaled by .375 to fit 480px).
+const PV_CSS = '<style>*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}</style>';
+function sdMenuPreview(pop, attr, spec) {
+  const box = pop.querySelector('.dd-prev'); if (!box) return;
+  const cap = box.querySelector('.dd-cap'), made = {}, sel = '[data-' + attr + ']';
+  let cur = '', tm = 0;
+  const wide = () => window.matchMedia('(min-width: 861px)').matches;
+  function apply(f) {   // put the copy on the tab that is wanted now
+    const s = f._want; if (!s || !f._ready) return;
+    try {
+      const w = f.contentWindow;
+      if (s.render && typeof w[s.render] === 'function' && !f._rendered) { w[s.render](); f._rendered = true; }
+      if (s.tab) { const t = f.contentDocument.getElementById(s.tab); if (t) t.click(); }
+      if (typeof w.fitSlip === 'function') w.fitSlip();
+      w.scrollTo(0, 0);
+    } catch (e) {}
+  }
+  function frameFor(page) {
+    if (made[page]) return made[page];
+    if (!DOCS[page]) return null;
+    const f = document.createElement('iframe');
+    f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.setAttribute('title', 'Preview');
+    f.addEventListener('load', () => {
+      try { const w = f.contentWindow; if (ROWS && typeof w.setRows === 'function') w.setRows(ROWS); f._ready = true; apply(f); } catch (e) {}
+      f.classList.add('ready');
+    });
+    f.srcdoc = DOCS[page].replace('</head>', PV_CSS + '</head>');
+    box.appendChild(f); made[page] = f; return f;
+  }
+  function showKey(key) {
+    const s = spec[key]; if (!s || !wide() || cur === key) return;
+    cur = key;
+    Object.keys(made).forEach(p => made[p].classList.toggle('cur', p === s.page));
+    const f = frameFor(s.page); if (!f) return;
+    f.classList.add('cur'); f._want = s; apply(f);
+    cap.textContent = s.label;
+  }
+  pop.addEventListener('mouseover', e => { const b = e.target.closest(sel); if (!b) return; clearTimeout(tm); tm = setTimeout(() => showKey(b.getAttribute('data-' + attr)), 120); });
+  pop.addEventListener('mouseleave', () => clearTimeout(tm));
+  pop.addEventListener('focusin', e => { const b = e.target.closest(sel); if (b) { clearTimeout(tm); showKey(b.getAttribute('data-' + attr)); } });
+  return () => { const b = pop.querySelector(sel + '.on') || pop.querySelector(sel); if (b) showKey(b.getAttribute('data-' + attr)); };   // called when the dropdown opens: show the page that is open now
+}
+
 // ── Analytics tab: dropdown with quick links to every analytics page ──
 (function () {
   const btn = document.getElementById('anBtn'), pop = document.getElementById('anPop');
   const close = () => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
   window.closeAnPop = close;
+  const pvSync = sdMenuPreview(pop, 'an', {
+    breakdown:  { page: 'print',    tab: 'tabP1', render: 'renderPrint',    label: 'Report' },
+    analysis:   { page: 'analysis', tab: 'tabAn', render: 'renderAnalysis', label: 'Analysis' },
+    revenue:    { page: 'analysis', tab: 'tabRv', render: 'renderAnalysis', label: 'Revenue' },
+    attendance: { page: 'print',    tab: 'tabP2', render: 'renderPrint',    label: 'Records' }
+  });
   const TARGETS = { analysis: ['analysis', 'tabAn'], revenue: ['analysis', 'tabRv'], breakdown: ['print', 'tabP1'], attendance: ['print', 'tabP2'], others: ['print', 'tabP3'] };
   const tabOn = (page, id) => { try { const el = frames[page].contentDocument.getElementById(id); return !!(el && el.classList.contains('on')); } catch (e) { return false; } };
   function current() {   // which link matches the page that is open now
@@ -1694,6 +1747,7 @@ window.sdAnalysis = {
     const pr = pop.getBoundingClientRect();
     pop.style.setProperty('--ax', Math.max(24, Math.min(pr.width - 24, b.left + b.width / 2 - pr.left)) / z + 'px');
     const first = pop.querySelector('.on') || pop.querySelector('[data-an]'); if (first) first.focus();
+    if (pvSync) pvSync();
   });
   window.sdOpenSchool = pick => { window.sdSchoolPick = pick; try { sessionStorage.setItem('sd.schoolPick', JSON.stringify(pick)); sessionStorage.removeItem('sd.schoolState'); } catch (e) {} show('school'); };   // a school row on Attendances opens that school's own page
   window.sdBackToSchools = () => { window.sdSchoolPick = null; try { sessionStorage.removeItem('sd.schoolPick'); sessionStorage.removeItem('sd.schoolState'); } catch (e) {} show('print'); try { frames.print.contentWindow.sdBackFromSchool(); } catch (e) {} };   // ...and its Back button returns to the list of schools, zone still chosen
@@ -1747,6 +1801,11 @@ window.sdAnalysis = {
   const btn = document.getElementById('docBtn'), pop = document.getElementById('docPop');
   const items = [...pop.querySelectorAll('[data-doc]')];
   const close = () => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  const pvSync = sdMenuPreview(pop, 'doc', {
+    registration: { page: 'registration', label: 'Registration Slip' },
+    exam:         { page: 'exam',         label: 'Exam Slip' },
+    results:      { page: 'results',      label: 'Results' }
+  });
   btn.addEventListener('click', e => {
     e.stopPropagation();
     if (!pop.hidden) { close(); return; }
@@ -1761,6 +1820,7 @@ window.sdAnalysis = {
     const pr = pop.getBoundingClientRect();
     pop.style.setProperty('--ax', Math.max(24, Math.min(pr.width - 24, b.left + b.width / 2 - pr.left)) / z + 'px');
     (pop.querySelector('.on') || items[0]).focus();
+    if (pvSync) pvSync();
   });
   pop.addEventListener('click', e => { const b = e.target.closest('[data-doc]'); if (!b) return; close(); show(b.dataset.doc); });
   pop.addEventListener('keydown', e => {
