@@ -6,12 +6,12 @@ No build step or install is needed. Everything runs in the browser, either from 
 
 ## Features
 
-- **Account menu and Profile page**: the sign-in pill in the navbar opens a menu (Profile / Sign out). On the Profile page each officer can edit their own name, job title, phone, email and photo with a live preview, change their password, and export or import their profile for another computer. Everything is kept on that computer only
-- **Staff sign-in** with per-user accounts, forced password change on first use, lockout after repeated wrong attempts, and auto-lock after 5 minutes idle
+- **Account menu and Profile page**: the sign-in pill in the navbar opens a menu (Profile / Sign out). On the Profile page each officer can edit their own name, job title, phone, email and photo with a live preview, change their password, and export or import their profile for another computer. Profile details and passwords are kept in that browser only
+- **Staff sign-in** with per-user accounts, a prompt to replace a temporary password (it can be skipped, and returns at the next sign-in), a 30-second pause after 5 wrong attempts that grows to as much as 1 hour, auto-lock after 5 minutes idle (with a 1-minute warning), and **Ctrl+Shift+L** to lock at once
 - **Load register** from an Excel file (browse or drag and drop, with progress and replace confirmation)
 - **Documents menu** in the navbar: Registration Slip, Exam Slip and Results
-- **Candidate search** by name, payment reference, exam number, or phone number
-- **Registration Slip**, **Exam Slip** and **Result Slip** (the Exam Slip stays locked until payment is confirmed). One click on **Print Slip (PDF)** saves the slip as an A4 PDF named like `Exam Slip - Candidate Name.pdf` (Ctrl+P still opens the browser print window)
+- **Candidate search** by name, payment reference, exam number, or phone number (with or without the leading 0). **Ctrl+K**, **Ctrl+Space** or **/** jumps to the search box
+- **Registration Slip**, **Exam Slip** and **Result Slip** (there is no Exam Slip until payment is confirmed; a confirmed candidate searched under Registration is taken to the Exam Slip; the Result Slip can be printed once there are scores). One click on **Print Slip (PDF)** saves the slip as an A4 PDF named like `Exam Slip - Candidate Name.pdf` (Ctrl+P still opens the browser print window)
 - **Analytics menu** with four pages: **Report** (confirmed and unconfirmed by zone or centre), **Analysis** (payment status, duplicates and records), **Revenue** (expected, collected and owed), **Records** (candidate records and attendance lists by zone and exam centre) (an **Others** page is in the code but turned off)
 - **All Zones Summary** page (opened from the All Zones card on Records): confirmed candidates counted by category, type and paper, with a Records table that stays empty until you click a number. Its buttons are **Scoresheet**, **Legal** (opens the Letter of Undertaking), **Summary** (the overall return sheet) and **Print**
 - **Exam-centre pages** (on Records): attendance list / candidate records for one centre, by staff category and cadre, as PDF or Excel
@@ -30,9 +30,30 @@ No build step or install is needed. Everything runs in the browser, either from 
 
 1. Download or clone this repository (keep all folders together).
 2. Open `slip-desk.html` in a browser (double-click is enough).
-3. Sign in, then choose **Load register** in the account menu (the sign-in pill in the navbar).
+3. Sign in, then choose **Load register** in the account menu (the sign-in pill in the navbar). When hosted, a `trial.xlsx` placed beside `slip-desk.html` loads by itself.
 
-> Internet is needed for the Excel reader library (SheetJS), the PDF libraries (jsPDF, html2canvas), Google Fonts, and the weather slide (open-meteo.com). Without internet, the weather slide is skipped, and Print Slip falls back to the browser print window.
+## The register file
+
+The first row holds the column headings, and **their order matters**: search and slips read columns by position, while some pages (such as All Zones) read them by heading. Use the registration export unchanged:
+
+`Timestamp, Exam Number, Payment Ref, Payment Status, Payment Date, Amount Paid, Staff Category, Surname, First Name, Other Name, Gender, Date of Birth, Phone, Email, LGA, Date of First Appointment, Cadre, Grade Level, MDA, Others, No. of Subjects, Subject 1 to Subject 7, Exam Zone, Exam Centre, Total Fee, Photo URL, Declaration, Candidate Name, Slip Sent, Exam Cadre Type, Disability`
+
+The sheet named `Applications` is used if there is one. Scores can also come from a `Results` sheet in the same workbook.
+
+The loaded register is kept in the browser so that a page refresh within the idle limit keeps the session.
+
+## What goes over the internet
+
+| Service | Used for | What it can see |
+| --- | --- | --- |
+| cdnjs.cloudflare.com | Excel and PDF libraries. **Needed** to read a register and make files | The station's IP address |
+| Google Fonts | Typefaces (a fallback font is used offline) | IP address |
+| lh3.googleusercontent.com | State logo and candidate passport photos | IP address and the photo link being asked for |
+| api.open-meteo.com | Weather | IP address |
+| ipwho.is, then ipapi.co | Footer: internet provider and approximate location | IP address |
+| Provider's website, icons.duckduckgo.com | Provider logo | IP address and the provider's domain |
+
+The app has no database or server of its own. The register, activity log, scores and profiles stay in the browser.
 
 ## Project structure
 
@@ -171,7 +192,7 @@ Newest first. Add one line here with every change (see `AGENTS.md`).
 | What | Where |
 | --- | --- |
 | Staff accounts and password hashes | `js/gate.js` (`USERS`) |
-| Weather place and coordinates | `js/gate.js` (`WX`) |
+| Weather place and coordinates | `js/gate.js` (`WX`) for the sign-in screen; `js/nav-notch.js` has its own coordinates |
 | Help-desk contact (WhatsApp, email, social links) | `js/app.js` (contact block) |
 
 ### Issuing a temporary password
@@ -182,7 +203,7 @@ Passwords are stored as SHA-256 hashes of `id:password` (lower-cased). To create
 printf 'username:temporary-password' | sha256sum
 ```
 
-Paste the result into that user's `hash:` field. On first sign-in the user must choose their own password, which is stored only in that browser (`localStorage`, key `slipdesk.pw.v1`). Officers can change it later from **Profile > Password**.
+Paste the result into that user's `hash:` field. Also set `temp: true` on that user. At sign-in they are asked to choose their own password, but can **Skip for now** (set `FORCE_PW_CHANGE = true` in `js/gate.js` to require it). A chosen password needs at least 8 characters and is stored only in that browser (`localStorage`, key `slipdesk.pw.v1`). Officers can change it later from **Profile > Password**.
 
 Profile details an officer edits (name, title, phone, email, photo) are stored the same way, under `slipdesk.profile.v1`. **Reset to original** on the Profile page brings back the details set in `USERS`.
 
@@ -194,7 +215,8 @@ Profile details an officer edits (name, title, phone, email, photo) are stored t
 
 ## Security and privacy notes
 
-- Sign-in runs entirely in the browser, so it is a **deterrent, not real access control**. Anyone with the files can read or edit the account list. Do not rely on it to protect sensitive data.
+- Sign-in runs entirely in the browser, so it is a **deterrent, not real access control**. Anyone with the files can read or edit the account list. Anyone who can edit the browser's storage can also set a password for an account. Do not rely on it to protect sensitive data.
+- The repository holds staff login IDs, password hashes and photos. Keep it private.
 - Candidate records are personal data. **Never commit register files (Excel/CSV) to this repository.**
 - Report any lost device or misdirected printout to your supervising officer.
 
