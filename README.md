@@ -1,8 +1,8 @@
 # Service Support
 
-A browser-based desk tool for the **Oyo State 2026 Compulsory Examination**. Staff sign in, load the candidate register from an Excel file, look up a candidate, check payment status, and print the Registration Slip or Exam Slip.
+A browser-based desk tool for the **Oyo State 2026 Compulsory Examination**. Staff sign in, load the candidate register from an Excel file, look up a candidate, check payment status, and print the Registration, Exam or Result Slip. They can also report on payments and revenue, prepare exam-centre lists, score sheets and return sheets, and collect examiners' scores.
 
-No server, build step, or install is needed. Everything runs in the browser.
+No build step or install is needed. Everything runs in the browser, either from the files or from a static host (`vercel.json` is set up for Vercel).
 
 ## Features
 
@@ -13,10 +13,16 @@ No server, build step, or install is needed. Everything runs in the browser.
 - **Candidate search** by name, payment reference, exam number, or phone number
 - **Registration Slip**, **Exam Slip** and **Result Slip** (the Exam Slip stays locked until payment is confirmed). One click on **Print Slip (PDF)** saves the slip as an A4 PDF named like `Exam Slip - Candidate Name.pdf` (Ctrl+P still opens the browser print window)
 - **Analytics menu** with four pages: **Report** (confirmed and unconfirmed by zone or centre), **Analysis** (payment status, duplicates and records), **Revenue** (expected, collected and owed), **Records** (candidate records and attendance lists by zone and exam centre) (an **Others** page is in the code but turned off)
-- **Return sheet summary** (button on the All Zones Summary page): one overall return sheet that adds up every zone, with no zone, staff category or cadre filters. Being built in steps; it shows the on-screen sheet (one row per subject: confirmed candidates and total scripts collected) and downloads it as a PDF
-- **All Zones Summary** page (opened from the All Zones card on Records): confirmed candidates counted by category, type and paper, a Records table that stays on the page empty until you click a number, and a loading skeleton while no register is loaded
+- **All Zones Summary** page (opened from the All Zones card on Records): confirmed candidates counted by category, type and paper, with a Records table that stays empty until you click a number. Its buttons are **Scoresheet**, **Legal** (opens the Letter of Undertaking), **Summary** (the overall return sheet) and **Print**
+- **Exam-centre pages** (on Records): attendance list / candidate records for one centre, by staff category and cadre, as PDF or Excel
+- **Score sheets**: marksheets of confirmed candidates by zone and paper, as PDF or Excel, one at a time or all together
+- **Examiner file**: a self-contained `.html` score-entry page (or zip) to send to an examiner. It saves as they type, downloads an Excel file to send back, can load an earlier Excel to carry scores on, and lets the person merging resolve clashing scores
+- **Zonal return sheet**: scripts brought in by each school against what was expected, with typed figures and a Scripts collected summary (PDF)
+- **Overall return sheet**: every zone added up, one row per subject (confirmed candidates and scripts collected), with a PDF and a Scripts collected summary
+- **Letter of Undertaking**: for a collector taking script sacks without checking them; pick one subject, type the MDA (with suggestions) and download the PDF
 - **Examiners’ scores on the Result Slip**: on the Results page, **Load examiners’ scores** reads the Excel files that the Examiner file gives out and keeps the scores in this browser, so each candidate’s Result Slip fills in by Exam Number and subject
-- **Activity Log** that records actions under each officer's name
+- **Flag for review** on the Registration Slip, which marks a candidate as escalated in the Activity Log
+- **Activity Log** that records actions under each officer's name, with filters (user, activity, dates, search), Excel download and clear
 - **Idle "notch"**: the tab bar folds into a countdown / clock / weather pill
 - **Legal pages**: Disclaimer, Privacy & data protection, Terms of use
 
@@ -24,6 +30,7 @@ No server, build step, or install is needed. Everything runs in the browser.
 
 1. Download or clone this repository (keep all folders together).
 2. Open `slip-desk.html` in a browser (double-click is enough).
+3. Sign in, then choose **Load register** in the account menu (the sign-in pill in the navbar).
 
 > Internet is needed for the Excel reader library (SheetJS), the PDF libraries (jsPDF, html2canvas), Google Fonts, and the weather slide (open-meteo.com). Without internet, the weather slide is skipped, and Print Slip falls back to the browser print window.
 
@@ -31,9 +38,9 @@ No server, build step, or install is needed. Everything runs in the browser.
 
 ```
 slip-desk.html        Main page (tabs, loader, layout)
-css/                  Stylesheets, loaded in numbered order (01-base to 12-buttons)
+css/                  Stylesheets, numbered 01-base to 13-print-page (06 and 13 are used by the Analytics and Print pages)
 js/
-  app.js              Shell, log recording, Excel loader, footer
+  app.js              Shell, page routing, log recording, Excel loader, footer
   gate.js             Accounts, sign-in, idle auto-lock, saved profiles, password change
   profile.js          Account menu (Profile / Sign out) and the Profile page
   upload-panel.js     "Load register" panel (browse, drag and drop, progress)
@@ -42,9 +49,14 @@ js/
   sync.js             Small helper (dims page when a navbar dropdown is open)
   mdas.js             The official list of 93 Oyo State MDAs (names in the spreadsheet's spelling), used by the MDA type-assist on the Letter of Undertaking
   slip-assets.js      Pictures the slip PDFs need (Oyo State logo) stored inside the code, so the PDF works when opened by double-click
-pages/                One file per page: registration, exam, results, analysis, attendance, school, log, legal, print (analysis holds Analysis and Revenue; print holds Report, Records and Others; attendance is the All Zones page; school is a single exam centre)
+  crest-data.js       Crest image stored as code
+  print-skeletons.js  Loading skeletons for the Print page
+  print/              Print page helpers: formatting, centre lists, score sheet, Examiner file, return sheets
+pages/                One file per page: registration, exam, results, analysis, attendance, school, log, legal, print, undertaking (analysis holds Analysis and Revenue; print holds Report, Records and Others; attendance is the All Zones page; school is a single exam centre; undertaking is the Letter of Undertaking)
 assets/               Crest, sign-in backgrounds, staff avatars
 assets/icons/         Favicons and app icons
+vercel.json           Hosting settings (opens slip-desk.html at the root, blocks search indexing)
+AGENTS.md             Rules for anyone (or any AI tool) changing the code
 ```
 
 The pages are `.js` files rather than `.html` on purpose. Browsers block separate HTML pages from talking to each other when opened by double-click (`file://`), and this layout avoids that.
@@ -131,6 +143,8 @@ Newest first. Add one line here with every change (see `AGENTS.md`).
 - **v11.0**: Letter of Undertaking, step 2 of 6: the wording, the script table (one row per picked subject) and the two signature blocks are on the sheet; the PDF still has the heading only (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`, `MDA-TYPEAHEAD-CONTEXT.md`)
 - **v10.9**: Letter of Undertaking, MDA type-assist step 1 of 6: the list of 93 MDAs is now loaded with the app (`js/mdas.js`, `window.MDA_LIST`); nothing changes on screen yet (`js/mdas.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v10.8**: Letter of Undertaking heading: equal spacing between the three lines (the sidebar's `.ut-sub` margin no longer leaks onto the sheet) (`pages/undertaking.js`, `js/app.js`, `slip-desk.html`, `README.md`)
+- **v10.7**: Letter of Undertaking sidebar lists the subjects (with declared totals) to pick from
+- **v10.6**: Letter of Undertaking PDF heading now copies the on-screen A4 sheet exactly
 - **v10.2**: All Zones summary page: new Legal button beside Return sheet summary (button only; the standalone Legal page and its click action come next) (`pages/attendance.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v10.1**: Overall return sheet (step 3 of 4): Download PDF button, one portrait A4 page in the same style as the zonal Scripts collected PDF, with an entry in the activity log (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
 - **v10.0**: Overall return sheet: removed the "Total scripts collected" footer row; the table is the nine subject rows only (`pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
