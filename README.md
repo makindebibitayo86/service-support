@@ -15,6 +15,7 @@ No server, build step, or install is needed. Everything runs in the browser.
 - **Analytics menu** with four pages: **Report** (confirmed and unconfirmed by zone or centre), **Analysis** (payment status, duplicates and records), **Revenue** (expected, collected and owed), **Records** (candidate records and attendance lists by zone and exam centre) (an **Others** page is in the code but turned off)
 - **Return sheet summary** (button on the All Zones Summary page): one overall return sheet that adds up every zone, with no zone, staff category or cadre filters. Being built in steps; it shows the on-screen sheet (one row per subject: confirmed candidates and total scripts collected) and downloads it as a PDF
 - **All Zones Summary** page (opened from the All Zones card on Records): confirmed candidates counted by category, type and paper, a Records table that stays on the page empty until you click a number, and a loading skeleton while no register is loaded
+- **Examiners’ scores on the Result Slip**: on the Results page, **Load examiners’ scores** reads the Excel files that the Examiner file gives out and keeps the scores in this browser, so each candidate’s Result Slip fills in by Exam Number and subject
 - **Activity Log** that records actions under each officer's name
 - **Idle "notch"**: the tab bar folds into a countdown / clock / weather pill
 - **Legal pages**: Disclaimer, Privacy & data protection, Terms of use
@@ -37,6 +38,7 @@ js/
   profile.js          Account menu (Profile / Sign out) and the Profile page
   upload-panel.js     "Load register" panel (browse, drag and drop, progress)
   nav-notch.js        Idle notch (tab bar -> countdown / clock / weather)
+  score-store.js      Examiners' scores kept in this browser (read from their Excel files) for the Result Slip
   sync.js             Small helper (dims page when a navbar dropdown is open)
   mdas.js             The official list of 93 Oyo State MDAs (names in the spreadsheet's spelling), used by the MDA type-assist on the Letter of Undertaking
   slip-assets.js      Pictures the slip PDFs need (Oyo State logo) stored inside the code, so the PDF works when opened by double-click
@@ -51,6 +53,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v18.7**: Results: new **Load examiners’ scores** button. Choose the Excel files the examiners sent back (any number at once); the scores are kept in this browser by Exam Number and subject, and fill in each candidate’s Result Slip wherever the register has no score of its own. Scores that differ from ones already loaded are asked about before anything is replaced (`js/score-store.js` new, `pages/results.js`, `slip-desk.html`).
 - **v18.6**: Examiner file: scores marked by other examiners can now be merged in (same sheet only). Their names are added to the Examiner box, separated by “;”, and clashes are resolved by whoever is merging (`js/print/examiner-template.js`).
 - **v18.5**: Examiner file: the Load candidates’ scores notice closes only by its own buttons (not by a click outside or Esc), and no button is pre-selected, so a stray Enter cannot dismiss it (`js/print/examiner-template.js`).
 - **v18.4**: Examiner file: the Load candidates’ scores notice now really closes on OK, Cancel, Apply, Esc or a click outside; Cancel is usable even with no clashes (`js/print/examiner-template.js`).
