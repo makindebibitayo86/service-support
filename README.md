@@ -51,6 +51,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v18.5**: Examiner file: the Load candidates’ scores notice closes only by its own buttons (not by a click outside or Esc), and no button is pre-selected, so a stray Enter cannot dismiss it (`js/print/examiner-template.js`).
 - **v18.4**: Examiner file: the Load candidates’ scores notice now really closes on OK, Cancel, Apply, Esc or a click outside; Cancel is usable even with no clashes (`js/print/examiner-template.js`).
 - **v18.3**: Examiner file: **Load previous work** is now **Load candidates’ scores**. Every loaded file opens the same two-part notice (donut summary on the left, clash table on the right); with no clashes the fix box, table and Cancel are dimmed. Taller fixed height, ruled table, no × button (`js/print/examiner-template.js`, `pages/print.js`, `slip-desk.html`, `js/app.js`).
 - **v18.2**: Examiner file: every centred message (the short toasts, the "no score" confirm box and the Load previous work notice) now freezes the page behind it: no scrolling by wheel, touch or keys, no typing, no clicks, Tab stays on the notice. Closing it (it fades, or Esc, or a click outside the short toasts) releases the page and puts the cursor back in the box it was in, so score entry carries on (`js/print/examiner-template.js`, `pages/print.js`, `js/app.js`, `slip-desk.html`, `README.md`)
