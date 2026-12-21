@@ -53,6 +53,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v19.0**: Results: Preview and Load examiners’ scores are now two proper icon buttons side by side (Preview / Scores; while a sample is shown they read Another / Clear / Scores) (`pages/results.js`, `slip-desk.html`).
 - **v18.9**: Results: pressing Load examiners’ scores swaps both buttons (it and Preview with sample data) for the upload area in the same fixed-size space, so nothing grows or shrinks; errors show inside the drop area (`pages/results.js`, `slip-desk.html`).
 - **v18.8**: Results: Load examiners’ scores now opens a small upload area only when its button is pressed (drop the Excel files or click to choose). After loading, the area closes and a short note fades by itself; nothing stays on the page about what was done. The count and Remove loaded scores are inside the area (`pages/results.js`, `slip-desk.html`).
 - **v18.7**: Results: new **Load examiners’ scores** button. Choose the Excel files the examiners sent back (any number at once); the scores are kept in this browser by Exam Number and subject, and fill in each candidate’s Result Slip wherever the register has no score of its own. Scores that differ from ones already loaded are asked about before anything is replaced (`js/score-store.js` new, `pages/results.js`, `slip-desk.html`).
