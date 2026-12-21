@@ -51,6 +51,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v18.6**: Examiner file: scores marked by other examiners can now be merged in (same sheet only). Their names are added to the Examiner box, separated by “;”, and clashes are resolved by whoever is merging (`js/print/examiner-template.js`).
 - **v18.5**: Examiner file: the Load candidates’ scores notice closes only by its own buttons (not by a click outside or Esc), and no button is pre-selected, so a stray Enter cannot dismiss it (`js/print/examiner-template.js`).
 - **v18.4**: Examiner file: the Load candidates’ scores notice now really closes on OK, Cancel, Apply, Esc or a click outside; Cancel is usable even with no clashes (`js/print/examiner-template.js`).
 - **v18.3**: Examiner file: **Load previous work** is now **Load candidates’ scores**. Every loaded file opens the same two-part notice (donut summary on the left, clash table on the right); with no clashes the fix box, table and Cancel are dimmed. Taller fixed height, ruled table, no × button (`js/print/examiner-template.js`, `pages/print.js`, `slip-desk.html`, `js/app.js`).
