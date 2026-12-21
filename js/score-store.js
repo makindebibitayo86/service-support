@@ -7,6 +7,7 @@
   // S.sub = subject names (a score is stored against the subject's position in this list); S.s = { EXAM NUMBER: { subjectPosition: score } };
   // S.sheets = one line per examiner sheet loaded (for the summary only)
   var S = { v: 1, sub: [], s: {}, sheets: {} };
+  var rev = 0;   // goes up on every load or clear, so an open Score Sheet knows to redraw
   var memOnly = false;   // true when the browser would not let us save (private window, storage blocked)
 
   try {
@@ -40,7 +41,7 @@
     var info = { name: '', code: '', zone: '', subject: '', rows: [], blank: 0 }, hdr = -1, ce = 2, cs = 4, r, c, a, row;
     for (r = 0; r < Math.min(aoa.length, 60); r++) {
       row = aoa[r] || []; a = String(row[0] == null ? '' : row[0]).trim().toLowerCase();
-      if (a === 'examiner') info.name = String(row[1] == null ? '' : row[1]).trim();
+      if (/^examiner\b/.test(a)) info.name = String(row[1] == null ? '' : row[1]).trim();
       else if (a === 'sheet code') info.code = String(row[1] == null ? '' : row[1]).trim();
       else if (a === 'zone') info.zone = String(row[1] == null ? '' : row[1]).trim();
       else if (a === 'subject') info.subject = String(row[1] == null ? '' : row[1]).trim();
@@ -109,11 +110,15 @@
         if (e[si] == null) { e[si] = q[1]; out.added++; }
         else if (e[si] === q[1]) out.same++;
         else if (replace) { e[si] = q[1]; out.replaced++; }
-        else out.kept++;
+        else { out.kept++; return; }
+        // who marked this score (for the Examiner box on the Score Sheet)
+        var by = S.by || (S.by = {});
+        (by[q[0]] || (by[q[0]] = {}))[si] = p.info.name;
       });
       out.blank += p.info.blank; out.files++;
       S.sheets[p.info.code || p.file] = { zone: p.info.zone, subject: p.info.subject, examiner: p.info.name, file: p.file, at: new Date().toISOString(), n: p.info.rows.length };
     });
+    rev++;
     out.saved = save();
     return out;
   }
@@ -130,10 +135,20 @@
     for (i in e) out.push([S.sub[+i], e[i]]);
     return out;
   }
-  function clear() { S = { v: 1, sub: [], s: {}, sheets: {} }; try { localStorage.removeItem(KEY); } catch (e) {} }
+  // One candidate's score in a paper: { score, examiner } or null. names = the subject names that paper may be stored under
+  function get(exam, names) {
+    var k = nk(exam), e = S.s[k], i, si;
+    if (!e) return null;
+    for (i = 0; i < names.length; i++) {
+      si = subjFind(names[i]);
+      if (si > -1 && e[si] != null) return { score: e[si], examiner: (S.by && S.by[k] && S.by[k][si]) || '' };
+    }
+    return null;
+  }
+  function clear() { rev++; S = { v: 1, sub: [], s: {}, sheets: {} }; try { localStorage.removeItem(KEY); } catch (e) {} }
 
   window.sdScores = {
-    read: read, differ: differ, merge: merge, count: count, of: of, clear: clear, parse: parseBook,
+    read: read, differ: differ, merge: merge, count: count, of: of, get: get, rev: function () { return rev; }, clear: clear, parse: parseBook,
     sheets: function () { return S.sheets; },
     unsaved: function () { return memOnly; }
   };

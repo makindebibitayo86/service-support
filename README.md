@@ -38,7 +38,7 @@ js/
   profile.js          Account menu (Profile / Sign out) and the Profile page
   upload-panel.js     "Load register" panel (browse, drag and drop, progress)
   nav-notch.js        Idle notch (tab bar -> countdown / clock / weather)
-  score-store.js      Examiners' scores kept in this browser (read from their Excel files) for the Result Slip
+  score-store.js      Examiners' scores kept in this browser (read from their Excel files) for the Result Slip and the Score Sheet
   sync.js             Small helper (dims page when a navbar dropdown is open)
   mdas.js             The official list of 93 Oyo State MDAs (names in the spreadsheet's spelling), used by the MDA type-assist on the Letter of Undertaking
   slip-assets.js      Pictures the slip PDFs need (Oyo State logo) stored inside the code, so the PDF works when opened by double-click
@@ -53,6 +53,8 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v19.3**: Score Sheet: the Examiner box now lists every marker whose loaded scores are on the sheet, and long lists shrink to fit (`pages/print.js`, `js/app.js`, `slip-desk.html`).
+- **v19.2**: Score Sheet: loaded examiners' scores now fill the Score column (preview, PDF and Excel download), and the Examiner box is filled from the loaded files. The files sent to examiners stay blank. Names typed in the locked Excel are now read (`pages/print.js`, `js/score-store.js`, `js/app.js`, `slip-desk.html`).
 - **v19.1**: Results: the Clear button beside Another and Scores now keeps the same icon-and-word spacing as the other buttons (`pages/results.js`, `slip-desk.html`).
 - **v19.0**: Results: Preview and Load examiners’ scores are now two proper icon buttons side by side (Preview / Scores; while a sample is shown they read Another / Clear / Scores) (`pages/results.js`, `slip-desk.html`).
 - **v18.9**: Results: pressing Load examiners’ scores swaps both buttons (it and Preview with sample data) for the upload area in the same fixed-size space, so nothing grows or shrinks; errors show inside the drop area (`pages/results.js`, `slip-desk.html`).
