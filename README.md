@@ -194,6 +194,7 @@ Newest first. Add one line here with every change (see `AGENTS.md`).
 | Staff accounts and password hashes | `js/gate.js` (`USERS`) |
 | Weather place and coordinates | `js/gate.js` (`WX`) for the sign-in screen; `js/nav-notch.js` has its own coordinates |
 | Help-desk contact (WhatsApp, email, social links) | `js/app.js` (contact block) |
+| Excel score sheet unlock password (`SlipDesk2026`) | `js/print/score-sheet.js` (`MSXPW`); applies to the Excel from the Score Sheet page, not the Examiner file's Excel |
 
 ### Issuing a temporary password
 
