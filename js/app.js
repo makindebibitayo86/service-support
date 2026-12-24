@@ -608,7 +608,7 @@ const FOOTER_CONFIG = {
   hours:    '',                     // e.g. 'Mon – Fri, 8:00am – 4:00pm'
   address:  '',                     // e.g. 'Secretariat, Ibadan, Oyo State'
   year:     2026,
-  version:  'v19.3',
+  version:  'v19.4',
   // Social icons under the about text. Paste each full profile link into url; leave url '' to fall back to the site's home page, delete a line to remove the icon.
   // email: uses the email above (mailto) when set; whatsapp: uses the number above.
   social: [
@@ -639,8 +639,8 @@ const FOOTER_CSS = `
 #slipFooter h4{font-family:"Crimson Pro",Georgia,serif;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e2b84d;margin:0 0 14px;padding-bottom:8px;position:relative}
 #slipFooter h4::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:2px;background:#c4962a;border-radius:2px}
 #slipFooter .brandrow{display:flex;align-items:center;gap:13px;margin-bottom:14px}
-#slipFooter .crest{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:4px 6px;flex-shrink:0;box-shadow:0 0 0 2px rgba(196,150,42,.7),0 2px 8px rgba(0,0,0,.3)}
-#slipFooter .crest img{display:block;height:40px;width:auto}
+#slipFooter .crest{display:flex;align-items:center;justify-content:center;flex-shrink:0;background:none;padding:0;box-shadow:none}
+#slipFooter .crest img{display:block;height:52px;width:auto}
 #slipFooter .brand{display:flex;flex-direction:row;align-items:center;gap:14px;line-height:1.15}
 #slipFooter .brand b{font-family:"Crimson Pro",Georgia,serif;font-size:22px;font-weight:700;letter-spacing:.01em;color:#fff;white-space:nowrap}
 #slipFooter .brand b.stack{display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:.95;letter-spacing:.02em;text-transform:uppercase}

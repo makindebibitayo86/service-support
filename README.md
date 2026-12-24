@@ -86,6 +86,7 @@ The pages are `.js` files rather than `.html` on purpose. Browsers block separat
 
 Newest first. Add one line here with every change (see `AGENTS.md`).
 
+- **v19.4**: Navbar and footer now use the clearer Oyo State crest, without the white box and gold ring (`assets/crest.png`, `css/01-base.css`, `js/app.js`, `slip-desk.html`).
 - **v19.3**: Score Sheet: the Examiner box now lists every marker whose loaded scores are on the sheet, and long lists shrink to fit (`pages/print.js`, `js/app.js`, `slip-desk.html`).
 - **v19.2**: Score Sheet: loaded examiners' scores now fill the Score column (preview, PDF and Excel download), and the Examiner box is filled from the loaded files. The files sent to examiners stay blank. Names typed in the locked Excel are now read (`pages/print.js`, `js/score-store.js`, `js/app.js`, `slip-desk.html`).
 - **v19.1**: Results: the Clear button beside Another and Scores now keeps the same icon-and-word spacing as the other buttons (`pages/results.js`, `slip-desk.html`).
